@@ -89,8 +89,27 @@ async function smartAnalysis(){
    out.push(k+"："+(v.date||"未知"));
   }
   out.push("","【交易准备状态】");
-  out.push("宏观方向：缺少历史变化数据");
-  out.push("趋势评分：暂不评分");
+let score=0, count=0;
+const factors=[
+  ["USD_Index",30,7],
+  ["Real_Yield_10Y",40,5],
+  ["Fed_Rate",30,5]
+];
+for(const [key,weight,days] of factors){
+  const item=m[key];
+  if(!item||item.change==null)continue;
+  const c=Number(item.change);
+  const age=(Date.now()-Date.parse(item.date))/86400000;
+  if(!Number.isFinite(c)||!Number.isFinite(age)||age<0||age>days)continue;
+  score-=Math.sign(c)*weight;
+  count++;
+}
+const direction=count<3?"数据不足":
+  score>=30?"偏多":
+  score<=-30?"偏空":"中性";
+out.push("宏观方向: "+direction);
+out.push("趋势评分: "+(count===3?score+" / ±100":"暂不评分"));
+out.push("有效指标: "+count+"/3");
   out.push("M15确认：未验证");
   out.push("M5回踩：未验证");
   out.push("综合判断：WAIT");
