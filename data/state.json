@@ -1,0 +1,43 @@
+{
+  "updated_myt": "2026-12-12T23:21:38.490679+08:00",
+  "gold": {
+    "price": 3729.49993,
+    "datetime": "2026-12-13 02:15:00",
+    "timezone": "Unknown",
+    "source": "Twelve Data"
+  },
+  "macro": {
+    "Brent": {
+      "value": 101.36,
+      "date": "2026-12-08"
+    },
+    "WTI": {
+      "value": 84.21,
+      "date": "2026-12-08"
+    },
+    "USD_Index": {
+      "value": 124.5892,
+      "date": "2026-12-04"
+    },
+    "Real_Yield_10Y": {
+      "value": 2.8,
+      "date": "2026-12-10"
+    },
+    "Inflation_10Y": {
+      "value": 2.09,
+      "date": "2026-12-11"
+    },
+    "Fed_Rate": {
+      "value": 4.14,
+      "date": "2026-12-10"
+    },
+    "CPI": {
+      "value": 337.196,
+      "date": "2026-11-01"
+    },
+    "Core_PCE": {
+      "value": 131.312,
+      "date": "2026-10-01"
+    }
+  }
+}
