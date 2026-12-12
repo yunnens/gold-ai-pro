@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated_myt": "2026-12-13T01:14:09.939566+08:00",
+  "updated_myt": "2026-12-13T01:14:38.835109+08:00",
   "gold": {
     "price": 3729.39606,
     "datetime": "2026-12-12T16:45:00+00:00",
@@ -1052,7 +1052,7 @@
       "status": "OK",
       "timezone": "UTC",
       "count": 99,
-      "age_minutes": 14.16,
+      "age_minutes": 14.65,
       "fresh": true,
       "values": [
         {
@@ -1952,7 +1952,7 @@
       "status": "OK",
       "timezone": "UTC",
       "count": 99,
-      "age_minutes": 4.17,
+      "age_minutes": 4.65,
       "fresh": true,
       "values": [
         {
