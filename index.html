@@ -53,4 +53,54 @@ cloud();
 setInterval(cloud,60000);
 document.title="GOLD AI PRO V1.7 FREE";
 document.querySelector("h1").textContent="GOLD AI PRO V1.7 FREE";
+document.title="GOLD AI PRO V1.8 FREE";
+document.querySelector("h1").textContent="GOLD AI PRO V1.8 FREE";
+
+const smartBox=document.createElement("section");
+smartBox.innerHTML="<h3>智能宏观分析 V1.8</h3><pre id='smartResult'>正在分析...</pre>";
+document.getElementById("cloudStatus").closest("section").after(smartBox);
+
+async function smartAnalysis(){
+ const el=document.getElementById("smartResult");
+ try{
+  const r=await fetch("./data/state.json?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const d=await r.json();
+  const m=d.macro||{};
+  const g=d.gold||{};
+  const age=(Date.now()-Date.parse(d.updated_myt))/60000;
+  const valid=Number.isFinite(age)&&age>=0&&age<=90;
+  let out=["【数据有效性】"];
+  out.push("云端记录："+(valid?"正常":"过期或异常"));
+  out.push("黄金时区："+(g.timezone||"未知"));
+  out.push("黄金价格："+(g.price??"暂无"));
+  out.push("","【宏观环境分析】");
+  const y=m.Real_Yield_10Y?.value;
+  if(y!=null&&Number.isFinite(Number(y))){
+   out.push("实际利率："+y+"%");
+   out.push(Number(y)>0?"正实际利率：黄金持有成本压力":"非正实际利率：黄金持有成本较低");
+  }
+  out.push("美元指标："+(m.USD_Index?.value??"暂无"));
+  out.push("Brent："+(m.Brent?.value??"暂无"));
+  out.push("WTI："+(m.WTI?.value??"暂无"));
+  out.push("油价上涨可能增加通胀压力，但避险影响需独立验证");
+  out.push("","【数据日期检查】");
+  for(const [k,v] of Object.entries(m)){
+   out.push(k+"："+(v.date||"未知"));
+  }
+  out.push("","【交易准备状态】");
+  out.push("宏观方向：缺少历史变化数据");
+  out.push("趋势评分：暂不评分");
+  out.push("M15确认：未验证");
+  out.push("M5回踩：未验证");
+  out.push("综合判断：WAIT");
+  out.push("入场区域：等待验证");
+  out.push("SL / TP：等待验证");
+  el.textContent=out.join("\n");
+ }catch(e){
+  el.textContent="WAIT：分析数据读取失败 "+e.message;
+ }
+}
+smartAnalysis();
+setInterval(smartAnalysis,60000);
 </script></html>
