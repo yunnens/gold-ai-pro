@@ -1,125 +1,463 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GOLD AI PRO V1.6 FREE</title><style>body{background:#10151e;color:#eee;font:16px system-ui;margin:18px}h1{color:#eac56d;font-size:25px}section{background:#1b2432;border:1px solid #354153;border-radius:14px;padding:16px;margin:12px 0}input,select,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;background:#10151e;color:white;border:1px solid #526077;border-radius:8px;font-size:16px}button{background:#eac56d;color:#151515;font-weight:bold}small{color:#aab6c8}label{display:block;margin-top:8px}strong{color:#eac56d}pre{white-space:pre-wrap}</style><h1>GOLD AI PRO V1.6 FREE</h1><small>宏观 + 技术监测 | API 行情 + 宏观数据监测</small><section><div id="clock"></div><div id="session"></div><h2 id="signal">WAIT</h2><div id="score">入场条件：未验证</div></section><section><h3>云端监测记录</h3><button onclick="cloud()">刷新云端状态</button><pre id="cloudStatus">等待部署</pre></section><section><h3>实时行情连接</h3><label>Twelve Data API Key<input id="api" type="password" autocomplete="off"></label><button onclick="connect()">连接并开始监测</button><button onclick="stopWatch()">停止监测</button><pre id="apiStatus">未连接</pre><pre id="autoResult">等待行情</pre><small>每小时刷新；仅页面运行时有效。API 权限及延迟取决于订阅。宏观新闻仍需人工核实。FRED 数据为滞后观测。</small></section><section><h3>宏观智能监测</h3><label>FRED API Key（可选）<input id="fred" type="password" autocomplete="off"></label><button onclick="macroRefresh()">刷新宏观数据</button><pre id="macroData">等待连接</pre><small>自动数据仅用于观察，不自动认定新闻因果关系。FRED 日度/月度数据不是实时行情。</small><p><a style="color:#eac56d" href="https://www.federalreserve.gov/newsevents.htm">Fed 新闻</a> · <a style="color:#eac56d" href="https://www.eia.gov/petroleum/supply/weekly/">EIA 库存</a> · <a style="color:#eac56d" href="https://www.gold.org/goldhub/data">WGC 资金流</a> · <a style="color:#eac56d" href="https://www.opec.org/">OPEC</a></p><pre id="macroHint"></pre></section><section><h3>自动新闻情报</h3><label>NewsAPI Key<input id="newsKey" type="password" autocomplete="off"></label><button onclick="newsRefresh()">刷新新闻情报</button><pre id="newsStatus">未连接</pre><div id="newsList"></div><small>关键词分类仅用于筛选，不是事实核查或交易信号。新闻需人工核实；免费 NewsAPI 可能延迟且禁止浏览器跨域请求。</small></section><section><h3>市场数据（手动输入）</h3><label>XAU/USD 当前价格<input id="price" type="number" step="any"></label><label>Brent<input id="brent" type="number" step="any"></label><label>WTI<input id="wti" type="number" step="any"></label><label>DXY<input id="dxy" type="number" step="any"></label><label>美国10年实际收益率 %<input id="yield" type="number" step="any"></label><label>数据时间（马来西亚）<input id="stamp" type="datetime-local"></label><label>新闻事件时间（MYT）<input id="newsTime" type="datetime-local"></label><label>新闻来源及日期<input id="source" placeholder="Reuters / Fed / EIA ..."></label><label>已验证的新宏观变化<select id="macro"><option value="0">无 / 未验证</option><option value="1">美元或实际收益率下降，利多黄金</option><option value="1">避险需求主导，利多黄金</option><option value="-1">油价通胀压力或鹰派利率，利空黄金</option></select></label></section><section><h3>技术入场检查</h3><label>M15 收盘确认<select id="m15"><option value="0">未确认</option><option value="1">已确认看涨</option></select></label><label>M5 回踩企稳<select id="m5"><option value="0">未确认</option><option value="1">已确认</option></select></label><label>入场区间下限<input id="lo" type="number"></label><label>入场区间上限<input id="hi" type="number"></label><label>失效参考 / SL<input id="sl" type="number"></label><label>TP1<input id="tp1" type="number"></label><label>TP2<input id="tp2" type="number"></label><label>TP3<input id="tp3" type="number"></label><button onclick="evaluate()">分析已验证数据</button><pre id="result">等待输入</pre></section><section><h3>历史关键价位</h3><div>4350 — 主要支撑</div><div>4380 — 下方枢轴</div><div>4403 — 中央枢轴</div><div>4450 — 阻力</div><div>4500 — 主要突破</div><label>已确认的时段内穿越事件（非当前价格推断）<select id="level"><option value="">无</option></select></label><label>事件时间（马来西亚）<input id="event" type="datetime-local"></label><button onclick="levelCheck()">验证价位事件</button><pre id="levelout"></pre></section><section><h3>监测限制</h3>此版本连接 Twelve Data 行情 API；FRED 宏观数据可自动读取（取决于浏览器跨域权限）；新闻仍需人工验证，云端可选 Telegram 推送，不执行订单。评分仅表示手动条件完成度，不是胜率。所有输入必须由用户验证。美股时段按纽约时区自动转换，不含交易所假日校验。</section><script>const $=x=>document.getElementById(x),v=x=>$(x).value;function inSession(d){let p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);let g=t=>p.find(x=>x.type===t).value;let m=+g('hour')*60 + +g('minute');return !['Sat','Sun'].includes(g('weekday'))&&m>=570&&m<960}function tick(){let d=new Date();$('clock').textContent=d.toLocaleString('zh-MY',{timeZone:'Asia/Kuala_Lumpur'} )+' MYT';$('session').textContent=inSession(d)?'纽约常规时段：开放（未校验假日）':'纽约常规时段：关闭'}tick();setInterval(tick,1000);function date(x){return new Date(v(x)+':00+08:00')}function fresh(x){let age=Date.now()-date(x);return age>=0&&age<=3600000}function evaluate(){let valid=!!v('price')&&fresh('stamp'),macro=+v('macro'),m=+v('m15'),r=+v('m5'),news=!!v('source')&&fresh('newsTime');let s=valid?20:0;s+=news&&macro===1?30:0;s+=valid?m*25+r*25:0;let status=news&&macro===-1?'AVOID BUY':valid&&m&&r?'ENTRY WATCH':news&&macro===1?'PREPARE BUY':'WAIT';$('signal').textContent=status;$('score').textContent='条件完成度 '+s+'%（非胜率）';let zone=valid&&+v('lo')>0&&+v('hi')>=+v('lo')&&+v('sl')>0&&+v('sl')<+v('lo');$('result').textContent=status+'\n'+(!valid?'行情缺失或超过一小时，不能确认入场。\n':'')+'M15: '+(m?'手动确认':'等待')+'\nM5: '+(r?'手动确认':'等待')+'\n'+(zone&&status==='ENTRY WATCH'?'参考区间 '+v('lo')+'–'+v('hi')+'\nSL '+v('sl')+'\nTP '+[v('tp1'),v('tp2'),v('tp3')].filter(Boolean).join(' / '):'入场区间未验证')+'\n入场时间无法确定；不自动交易。'}let levels=[4350,4380,4403,4450,4500];for(let l of levels)for(let d of ['UP','DOWN']){$('level').add(new Option(l+' '+d,l+' '+d))}function levelCheck(){let e=v('level');if(!e||!fresh('event')||!inSession(date('event'))||!fresh('stamp')||!v('price')){$('levelout').textContent='无合格事件 / 数据过期 / 非指定时段';return}let [l,d]=e.split(' ');if((d==='UP'&&+v('price')<+l)||(d==='DOWN'&&+v('price')>+l)){$('levelout').textContent='当前价格未支持穿越方向';return}let key='level'+l;try{if(localStorage.getItem(key)===d){$('levelout').textContent='重复事件，已抑制';return}localStorage.setItem(key,d)}catch{}let i=levels.indexOf(+l);$('levelout').textContent='手动确认事件 '+e+'\n当前价 '+v('price')+'\n下一参考 '+(levels[i+(d==='UP'?1:-1)]||'需进一步验证')+'\n非自动行情验证'} 
-let macroBusy=false, macroCache={};
-async function series(id){let k=v('fred').trim();if(!k)throw Error('需要 FRED API Key');let u=new URL('https://api.stlouisfed.org/fred/series/observations');u.search=new URLSearchParams({series_id:id,api_key:k,file_type:'json',sort_order:'desc',limit:'10'});let r=await fetch(u),j=await r.json();if(!r.ok||!j.observations)throw Error(j.error_message||'FRED API error');let a=j.observations.filter(x=>x.value!=='.'&&Number.isFinite(+x.value));if(a.length<2)throw Error('数据不足');return {date:a[0].date,value:+a[0].value,change:+a[0].value- +a[1].value,previous:a[1].date};}
-async function macroRefresh(){if(macroBusy)return;macroBusy=true;let specs=[['DCOILBRENTEU','Brent USD'],['DCOILWTICO','WTI USD'],['DTWEXBGS','广义美元指数（非DXY）'],['DFII10','10年实际收益率 %'],['T10YIE','10年通胀预期 %'],['DFF','联邦基金利率 %'],['CPIAUCSL','CPI 指数'],['PCEPILFE','核心PCE 指数']];let lines=[],data={};for(let [id,label] of specs){try{let a=macroCache[id];if(!a||Date.now()-a.at>3600000){a={...await series(id),at:Date.now()};macroCache[id]=a;}data[id]=a;lines.push(label+' '+a.value.toFixed(2)+' | 变化 '+a.change.toFixed(2)+' | '+a.date+' vs '+a.previous+' | FRED');}catch(e){lines.push(label+'：不可用（'+e.message+'）');}}$('macroData').textContent=lines.join('\n');let oil=data.DCOILBRENTEU,usd=data.DTWEXBGS,real=data.DFII10;let hint='数据观察：未验证新宏观事件。';if(oil&&usd&&real){if(oil.change>0&&real.change>0&&usd.change>0)hint='数据观察：油价、美元及实际收益率同向上升，可能构成黄金压力；不同日期数据不可视为同步因果。';else if(real.change<0&&usd.change<0)hint='数据观察：美元及实际收益率下降，可能支持黄金；仍须核实新事件及价格确认。';}$('macroHint').textContent=hint+'\n不自动发送宏观警报；新闻日期、避险需求及新状态须人工验证。';macroBusy=false;}
-let timer=null,busy=false,cache={},lastAlert='';
-async function candles(interval){let k=v('api').trim(),key=k+'|'+interval;if(cache[key]&&Date.now()-cache[key].at<300000)return cache[key].data;let u=new URL('https://api.twelvedata.com/time_series');u.search=new URLSearchParams({symbol:'XAU/USD',interval,outputsize:'40',timezone:'UTC',apikey:k});let r=await fetch(u),j=await r.json();if(!r.ok||!Array.isArray(j.values))throw Error(j.message||'API error');let ms=interval==='5min'?300000:900000;let a=j.values.map(c=>({t:Date.parse(c.datetime.replace(' ','T')+'Z')+ms,o:+c.open,h:+c.high,l:+c.low,c:+c.close})).filter(c=>Object.values(c).every(Number.isFinite)&&c.l>0&&c.h>=Math.max(c.o,c.c)&&c.l<=Math.min(c.o,c.c)&&c.t<=Date.now()).sort((a,b)=>a.t-b.t);a=a.filter((c,i)=>!i||c.t!==a[i-1].t);if(a.length<12)throw Error('有效K线不足');cache[key]={at:Date.now(),data:a};return a}
-function myt(t){return new Date(t+28800000).toISOString().slice(0,16)}
-async function refresh(){if(busy)return;busy=true;$('apiStatus').textContent='正在读取行情…';try{let a=await candles('15min'),b=await candles('5min'),x=a.at(-1),y=b.at(-1),prev=a.at(-2);$('price').value=y.c;$('stamp').value=myt(y.t);let age=Date.now()-y.t;if(age>900000||Date.now()-x.t>1800000)throw Error('行情延迟或休市，禁止自动信号');let resistance=Math.max(...a.slice(-7,-1).map(c=>c.h));let breakout=x.c>resistance&&x.c>x.o;let retest=breakout&&y.t>x.t&&y.l<=resistance*1.001&&y.c>=resistance&&y.c>y.o;let stop=Math.min(x.l,y.l);$('m15').value=breakout?'1':'0';$('m5').value=retest?'1':'0';let risk=y.c-stop;if(retest&&risk>0){$('lo').value=resistance.toFixed(2);$('hi').value=y.c.toFixed(2);$('sl').value=stop.toFixed(2);for(let i=1;i<=3;i++)$('tp'+i).value=(y.c+i*risk).toFixed(2)}else for(let id of ['lo','hi','sl','tp1','tp2','tp3'])$(id).value='';evaluate();let alerts=[];for(let i=1;i<b.length;i++){let c=b[i],p=b[i-1];if(Date.now()-c.t>3600000||c.t-p.t!==300000||!inSession(new Date(c.t-1))||!inSession(new Date(c.t-300000)))continue;for(let l of levels){let d=p.c<l&&c.c>=l?'UP':p.c>l&&c.c<=l?'DOWN':'';if(!d)continue;let key='autoLevel'+l;let old=JSON.parse(localStorage.getItem(key)||'null');if(old&&old.t>=c.t)continue;localStorage.setItem(key,JSON.stringify({t:c.t,d}));if(old&&old.d===d)continue;alerts.push(myt(c.t)+' MYT '+l+' '+d+' M5收盘 '+c.c)}}let id=x.t+'|'+resistance;let freshEntry=retest&&localStorage.getItem('entryId')!==id;if(freshEntry)localStorage.setItem('entryId',id);$('autoResult').textContent='M15 突破: '+(breakout?'是':'否')+'\nM5 回踩: '+(retest?'是':'否')+'\n'+(freshEntry?'ENTRY WATCH — 技术准备，宏观需核实\n':'')+(alerts.join('\n')||'无新价位事件');$('apiStatus').textContent='最近已收盘 M5：'+myt(y.t)+' MYT / '+y.c+' USD（非逐笔报价）';}catch(e){$('apiStatus').textContent='连接/数据验证失败：'+e.message;$('signal').textContent='WAIT';$('score').textContent='自动数据未验证';$('autoResult').textContent='无有效自动信号';}finally{busy=false}}
-function connect(){if(!v('api').trim()){$('apiStatus').textContent='请输入 API Key';return}clearInterval(timer);refresh();if(v('fred').trim())macroRefresh();if(v('newsKey').trim())newsRefresh();timer=setInterval(()=>{refresh();if(v('fred').trim())macroRefresh();if(v('newsKey').trim())newsRefresh()},3600000)}function stopWatch(){clearInterval(timer);timer=null;$('apiStatus').textContent='已停止定时刷新'}
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOLD AI PRO V2.0 AUTO</title>
+<style>
+body{background:#10151e;color:#eee;font:16px system-ui;margin:16px}
+h1,h3,a{color:#eac56d}
+section{background:#1b2432;border:1px solid #354153;border-radius:14px;padding:16px;margin:12px 0}
+button,input,select{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border:1px solid #526077;border-radius:8px;font-size:16px}
+button{background:#eac56d;color:#151515;font-weight:bold}
+input,select{background:#10151e;color:white}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-family:inherit}
+small{color:#aab6c8}
+.green{color:#65df9b}
+.red{color:#ff8585}
+.yellow{color:#eac56d}
+</style>
+</head>
+<body>
 
-let newsBusy=false,newsLast=0;
-async function newsRefresh(){if(newsBusy)return;let k=v('newsKey').trim();if(!k){$('newsStatus').textContent='请输入 NewsAPI Key';return}if(Date.now()-newsLast<300000){$('newsStatus').textContent='五分钟缓存保护';return}newsBusy=true;try{let u=new URL('https://newsapi.org/v2/everything');u.search=new URLSearchParams({q:'(gold OR XAUUSD OR oil OR inflation OR "Federal Reserve" OR Hormuz OR OPEC OR "real yields")',language:'en',domains:'reuters.com,apnews.com,cnbc.com,ft.com,wsj.com,kitco.com',from:new Date(Date.now()-86400000).toISOString(),sortBy:'publishedAt',pageSize:'50',apiKey:k});let r=await fetch(u),j=await r.json();if(!r.ok||j.status!=='ok')throw Error(j.message||'News API error');newsLast=Date.now();let seen=new Set(JSON.parse(localStorage.getItem('goldNewsSeen')||'[]')),list=$('newsList');list.replaceChildren();let count=0;for(let a of j.articles||[]){let t=Date.parse(a.publishedAt),age=Date.now()-t;if(!Number.isFinite(t)||age<0||age>86400000||!a.url||seen.has(a.url))continue;let url;try{url=new URL(a.url);if(url.protocol!=='https:')continue}catch{continue}let txt=(a.title+' '+(a.description||'')).toLowerCase();let bull=/rate cut|dollar weaken|lower yields|safe.haven|gold inflow/.test(txt),bear=/rate hike|hawkish|higher yields|stronger dollar|inflation surge/.test(txt),geo=/hormuz|middle east|shipping|iran|conflict/.test(txt),oil=/oil|brent|wti|opec/.test(txt);let tag=bull&&bear?'冲突线索':bull?'潜在利多线索':bear?'潜在利空线索':'待分类';if(geo||oil)tag+=' / 油价与避险需分别核实';let box=document.createElement('p'),link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.style.color='#eac56d';link.textContent=a.title||'新闻';box.append(document.createTextNode(myt(t)+' MYT | '+tag+' | '+(age<=3600000?'一小时内':'旧闻')+' | '+(a.source?.name||'来源待核实')+' '),link);list.append(box);seen.add(a.url);count++;}localStorage.setItem('goldNewsSeen',JSON.stringify([...seen].slice(-500)));$('newsStatus').textContent='新增候选新闻 '+count+' 条；未验证宏观触发，不自动发出交易警报。';}catch(e){$('newsStatus').textContent='新闻连接失败：'+e.message;}finally{newsBusy=false}}
-async function cloud(){
-  const el=document.getElementById("cloudStatus");
-  try{
-    const r=await fetch("./data/state.json?t="+Date.now(),{cache:"no-store"});
-    if(!r.ok)throw Error("HTTP "+r.status);
-    const d=await r.json();
-    const age=(Date.now()-Date.parse(d.updated_myt))/60000;
-    const g=d.gold||{};
-    const p=Number(g.price);
-    let lines=[
-      "🟢 云端已连接",
-      "更新时间："+d.updated_myt,
-      "数据状态："+(Number.isFinite(age)&&age>=0&&age<=90?"正常":"需检查"),
-      "",
-      "黄金 XAU/USD："+(g.price!=null&&Number.isFinite(p)?p.toFixed(2):"暂无"),
-      "行情时间："+(g.datetime||"未知"),
-      "时区："+(g.timezone||"未知"),
-      "",
-      "【宏观经济数据】"
-    ];
-    const names={
-      Brent:"布伦特原油",
-      WTI:"WTI原油",
-      USD_Index:"美元指数",
-      Real_Yield_10Y:"10年实际利率",
-      Inflation_10Y:"10年通胀预期",
-      Fed_Rate:"美联储利率",
-      CPI:"消费者物价指数",
-      Core_PCE:"核心PCE指数"
-    };
-    for(const [k,v] of Object.entries(d.macro||{})){
-      lines.push((names[k]||k)+"："+(v.value??"暂无")+" | "+(v.date||"未知"));
-    }
-    lines.push("","入场条件：需独立验证");
-    el.textContent=lines.join("\n");
-  }catch(e){
-    el.textContent="🔴 云端连接失败："+e.message;
-  }
+<h1>GOLD AI PRO V2.0 AUTO</h1>
+<small>云端自动监测 | 宏观 + M15 + M5</small>
+
+<section>
+<div id="clock"></div>
+<div id="session"></div>
+<h2 id="signal" class="yellow">WAIT</h2>
+<pre id="summary">等待云端数据</pre>
+</section>
+
+<section>
+<h3>黄金实时监测</h3>
+<h1 id="price">--</h1>
+<pre id="cloudStatus">正在连接云端...</pre>
+<button onclick="cloud()">刷新云端状态</button>
+</section>
+
+<section>
+<h3>智能宏观分析 V2.0</h3>
+<pre id="macroResult">等待数据</pre>
+</section>
+
+<section>
+<h3>宏观经济数据</h3>
+<pre id="macroData">等待数据</pre>
+<a href="https://www.federalreserve.gov/newsevents.htm">Fed</a> |
+<a href="https://www.eia.gov/petroleum/supply/weekly/">EIA</a> |
+<a href="https://www.gold.org/goldhub/data">WGC</a> |
+<a href="https://www.opec.org/">OPEC</a>
+</section>
+
+<section>
+<h3>自动技术分析</h3>
+<pre id="technical">等待 M15 / M5 数据</pre>
+</section>
+
+<section>
+<h3>自动交易准备计划</h3>
+<pre id="plan">等待有效入场条件</pre>
+<small>参考计划，不执行订单。TP采用1R、2R、3R测试规则。</small>
+</section>
+
+<section>
+<h3>历史关键价位</h3>
+<pre>4350 — 主要支撑
+4380 — 下方枢轴
+4403 — 中央枢轴
+4450 — 阻力
+4500 — 主要突破</pre>
+<pre id="levelResult">等待价位事件</pre>
+</section>
+
+<section>
+<h3>新闻独立验证</h3>
+<label>新闻来源及日期</label>
+<input id="newsSource" placeholder="Reuters / Fed / EIA">
+<label>新闻事件时间 MYT</label>
+<input id="newsTime" type="datetime-local">
+<select id="newsDirection">
+<option value="0">未验证</option>
+<option value="1">已核实利多黄金</option>
+<option value="-1">已核实利空黄金</option>
+</select>
+<button onclick="verifyNews()">验证新闻记录</button>
+<pre id="newsResult">新闻仍需独立核实</pre>
+</section>
+
+<section>
+<h3>监测限制</h3>
+<small>
+云端运行频率取决于 GitHub Actions。
+网页每分钟读取云端记录，不代表实时逐笔行情。
+FRED 数据可能延迟。
+评分不是胜率。
+纽约时段自动处理夏令时，但未校验交易所假日。
+不自动执行订单。
+</small>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const levels=[4350,4380,4403,4450,4500];
+let busy=false;
+
+function session(d=new Date()){
+ const p=new Intl.DateTimeFormat("en-US",{
+ timeZone:"America/New_York",
+ weekday:"short",
+ hour:"2-digit",
+ minute:"2-digit",
+ hourCycle:"h23"
+ }).formatToParts(d);
+ const g=k=>p.find(x=>x.type===k)?.value;
+ const m=Number(g("hour"))*60+Number(g("minute"));
+ return !["Sat","Sun"].includes(g("weekday"))
+ &&m>=570&&m<960;
 }
-cloud();
-setInterval(cloud,60000);
-document.title="GOLD AI PRO V1.7 FREE";
-document.querySelector("h1").textContent="GOLD AI PRO V1.7 FREE";
-document.title="GOLD AI PRO V1.8 FREE";
-document.querySelector("h1").textContent="GOLD AI PRO V1.8 FREE";
 
-const smartBox=document.createElement("section");
-smartBox.innerHTML="<h3>智能宏观分析 V1.8</h3><pre id='smartResult'>正在分析...</pre>";
-document.getElementById("cloudStatus").closest("section").after(smartBox);
+function myt(t){
+ const d=new Date(t);
+ return Number.isFinite(d.getTime())
+ ?d.toLocaleString("zh-MY",{
+ timeZone:"Asia/Kuala_Lumpur"
+ })+" MYT":"未知";
+}
 
-async function smartAnalysis(){
- const el=document.getElementById("smartResult");
+function tick(){
+ $("clock").textContent=myt(Date.now());
+ $("session").textContent=session()
+ ?"纽约常规时段：开放"
+ :"纽约常规时段：关闭";
+}
+
+tick();
+setInterval(tick,1000);
+
+function age(t){
+ return (Date.now()-Date.parse(t))/60000;
+}
+
+function validAge(t,max){
+ const a=age(t);
+ return Number.isFinite(a)&&a>=0&&a<=max;
+}
+
+function num(x){
+ return x!=null&&Number.isFinite(Number(x));
+}
+
+function fmt(x){
+ return num(x)?Number(x).toFixed(2):"--";
+}
+
+function freshFrame(frame,max){
+ const last=frame?.values?.at(-1);
+ return frame?.status==="OK"
+ &&frame.fresh===true
+ &&last&&validAge(last.close_time,max);
+}
+
+function setSignal(s,reason){
+ $("signal").textContent=s;
+ $("signal").className=
+ s==="ENTRY WATCH"?"green":
+ s==="AVOID BUY"?"red":"yellow";
+ $("summary").textContent=reason;
+}
+
+function verifyNews(){
+ const source=$("newsSource").value.trim();
+ const t=Date.parse($("newsTime").value+"+08:00");
+ const a=(Date.now()-t)/60000;
+ const direction=Number($("newsDirection").value);
+
+ $("newsResult").textContent=
+ source&&a>=0&&a<=60&&direction!==0
+ ?"用户确认的新事件："+source+
+ "\n"+(direction===1?"利多":"利空")+
+ "\n系统尚未独立核实新闻内容。"
+ :"新闻缺失、过期或未确认";
+}
+
+function levelCheck(b){
+ const alerts=[];
+ for(let i=1;i<b.length;i++){
+ const p=b[i-1],c=b[i];
+ const t=Date.parse(c.close_time);
+ const start=Date.parse(c.datetime);
+
+ if(!validAge(c.close_time,60))continue;
+ if(!session(new Date(start)))continue;
+ if(!session(new Date(t-1)))continue;
+ if(t-Date.parse(p.close_time)!==300000)continue;
+
+ for(const l of levels){
+ const d=p.close<l&&c.close>=l?"UP":
+ p.close>l&&c.close<=l?"DOWN":"";
+
+ if(!d)continue;
+
  try{
-  const r=await fetch("./data/state.json?t="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw Error("HTTP "+r.status);
-  const d=await r.json();
-  const m=d.macro||{};
-  const g=d.gold||{};
-  const age=(Date.now()-Date.parse(d.updated_myt))/60000;
-  const valid=Number.isFinite(age)&&age>=0&&age<=90;
-  let out=["【数据有效性】"];
-  out.push("云端记录："+(valid?"正常":"过期或异常"));
-  out.push("黄金时区："+(g.timezone||"未知"));
-  out.push("黄金价格："+(g.price??"暂无"));
-  out.push("","【宏观环境分析】");
-  const y=m.Real_Yield_10Y?.value;
-  if(y!=null&&Number.isFinite(Number(y))){
-   out.push("实际利率："+y+"%");
-   out.push(Number(y)>0?"正实际利率：黄金持有成本压力":"非正实际利率：黄金持有成本较低");
-  }
-  out.push("美元指标："+(m.USD_Index?.value??"暂无"));
-  out.push("Brent："+(m.Brent?.value??"暂无"));
-  out.push("WTI："+(m.WTI?.value??"暂无"));
-  out.push("油价上涨可能增加通胀压力，但避险影响需独立验证");
-  out.push("","【数据日期检查】");
-  for(const [k,v] of Object.entries(m)){
-   out.push(k+"："+(v.date||"未知"));
-  }
-  out.push("","【交易准备状态】");
-let score=0, count=0;
-const factors=[
-  ["USD_Index",30,7],
-  ["Real_Yield_10Y",40,5],
-  ["Fed_Rate",30,5]
-];
-for(const [key,weight,days] of factors){
-  const item=m[key];
-  if(!item||item.change==null)continue;
-  const c=Number(item.change);
-  const age=(Date.now()-Date.parse(item.date))/86400000;
-  if(!Number.isFinite(c)||!Number.isFinite(age)||age<0||age>days)continue;
-  score-=Math.sign(c)*weight;
-  count++;
-}
-const direction=count<3?"数据不足":
-  score>=30?"偏多":
-  score<=-30?"偏空":"中性";
-out.push("宏观方向: "+direction);
-out.push("趋势评分: "+(count===3?score+" / ±100":"暂不评分"));
-out.push("有效指标: "+count+"/3");
-  out.push("M15确认：未验证");
-  out.push("M5回踩：未验证");
-  out.push("综合判断：WAIT");
-  out.push("入场区域：等待验证");
-  out.push("SL / TP：等待验证");
-  el.textContent=out.join("\n");
+ const key="goldV20Level"+l;
+ const old=JSON.parse(localStorage.getItem(key)||"null");
+ if(old&&old.t>=t)continue;
+ localStorage.setItem(key,JSON.stringify({t,d}));
+ if(old&&old.d===d)continue;
  }catch(e){
-  el.textContent="WAIT：分析数据读取失败 "+e.message;
+ continue;
+ }
+
+ const next=levels[levels.indexOf(l)+(d==="UP"?1:-1)];
+ alerts.push(myt(t)+" | "+l+" "+d+
+ "\nM5收盘："+fmt(c.close)+
+ "\n下一参考："+(next??"需验证"));
+ }
+ }
+
+ $("levelResult").textContent=
+ alerts.join("\n\n")||"无新合格价位事件";
+}
+
+async function cloud(){
+ if(busy)return;
+ busy=true;
+
+ try{
+ const r=await fetch("./data/state.json?t="+Date.now(),{
+ cache:"no-store"
+ });
+ if(!r.ok)throw Error("HTTP "+r.status);
+
+ const d=await r.json();
+ const g=d.gold||{};
+ const m=d.macro||{};
+ const ma=d.macro_analysis||{};
+ const a=d.candles?.M15;
+ const b=d.candles?.M5;
+
+ const cloudOK=validAge(d.updated_myt,90);
+ const m15OK=freshFrame(a,30);
+ const m5OK=freshFrame(b,10);
+
+ $("price").textContent=num(g.price)
+ ?"$"+fmt(g.price):"--";
+
+ $("cloudStatus").textContent=
+ "云端已连接\n后台版本："+(d.version||"未知")+
+ "\n更新时间："+myt(d.updated_myt)+
+ "\n行情时间："+myt(g.datetime)+
+ "\n时区："+(g.timezone||"未知")+
+ "\n价格类型：已收盘 M15"+
+ "\n云端记录："+(cloudOK?"正常":"过期")+
+ "\nM15行情："+(m15OK?"有效":"过期或不足")+
+ "\nM5行情："+(m5OK?"有效":"过期或不足");
+
+ const names={
+ Brent:"Brent 原油",
+ WTI:"WTI 原油",
+ USD_Index:"广义美元指数（非DXY）",
+ Real_Yield_10Y:"10年实际利率",
+ Inflation_10Y:"10年通胀预期",
+ Fed_Rate:"联邦基金利率",
+ CPI:"CPI 指数",
+ Core_PCE:"核心 PCE 指数"
+ };
+
+ let score=0,count=0;
+ const rules=[
+ ["USD_Index",0.05,7,30],
+ ["Real_Yield_10Y",0.02,5,40],
+ ["Fed_Rate",0.05,5,30]
+ ];
+ const details=[];
+
+ for(const [key,threshold,days,weight] of rules){
+ const x=m[key]||{};
+ const dateAge=age(x.date)/1440;
+
+ if(!num(x.change)||!Number.isFinite(dateAge)
+ ||dateAge<0||dateAge>days){
+ details.push(names[key]+"：数据不足或过期");
+ continue;
+ }
+
+ count++;
+ const c=Number(x.change);
+ const point=c<=-threshold?weight:
+ c>=threshold?-weight:0;
+ score+=point;
+
+ details.push(names[key]+"："+
+ (point>0?"利多":point<0?"利空":"中性")+
+ " | "+point+"分");
+ }
+
+ const direction=count<3?"数据不足":
+ score>=30?"偏多":
+ score<=-30?"偏空":"中性";
+
+ $("macroResult").textContent=
+ "宏观方向："+direction+
+ "\n趋势评分："+(count===3?score+" / ±100":"暂不评分")+
+ "\n有效指标："+count+"/3\n\n"+
+ details.join("\n")+
+ "\n\n油价上涨可能增加通胀压力，避险影响需独立验证。";
+
+ $("macroData").textContent=
+ Object.entries(m).map(([k,x])=>
+ (names[k]||k)+"："+fmt(x.value)+
+ "\n变化："+fmt(x.change)+
+ " | 日期："+(x.date||"未知")
+ ).join("\n\n");
+
+ $("technical").textContent=
+ "M15："+(m15OK?"有效":"过期或不足")+
+ "\nM5："+(m5OK?"有效":"过期或不足");
+
+ $("plan").textContent="等待有效入场条件";
+
+ setSignal("WAIT","等待完整验证");
+
+ if(!cloudOK||!m15OK||!m5OK){
+ setSignal("WAIT","行情过期、休市或数据不足");
+ $("levelResult").textContent="行情不足，暂停事件检查";
+ return;
+ }
+
+ const A=a.values,B=b.values;
+ levelCheck(B);
+
+ let setup=null;
+
+ for(let i=A.length-1;i>=Math.max(5,A.length-3);i--){
+ const x=A[i];
+ if(!validAge(x.close_time,45))continue;
+
+ const prev=A.slice(i-5,i);
+ const sequence=[...prev,x];
+
+ if(sequence.some((c,j)=>j>0&&
+ Date.parse(c.close_time)-
+ Date.parse(sequence[j-1].close_time)!==900000))
+ continue;
+
+ const resistance=Math.max(...prev.map(c=>c.high));
+ const support=Math.min(...prev.map(c=>c.low));
+
+ if(x.close>resistance&&x.close>x.open){
+ setup={x,resistance,support};
+ break;
+ }
+ }
+
+ if(!setup){
+ $("technical").textContent=
+ "M15：未确认多头突破\nM5：等待";
+ if(direction==="偏空")
+ setSignal("AVOID BUY","宏观评分偏空");
+ return;
+ }
+
+ const {x,resistance,support}=setup;
+ const tolerance=resistance*0.0005;
+
+ const after=B.filter(c=>
+ Date.parse(c.datetime)>=Date.parse(x.close_time)
+ );
+
+ const y=B.at(-1);
+
+ const retest=after.find(c=>
+ validAge(c.close_time,30)&&
+ c.low>=resistance-tolerance&&
+ c.low<=resistance+tolerance&&
+ c.close>resistance&&c.close>c.open
+ );
+
+ $("technical").textContent=
+ "M15：多头突破"+
+ "\n突破时间："+myt(x.close_time)+
+ "\n参考阻力："+fmt(resistance)+
+ "\n参考支撑："+fmt(support)+
+ "\nM5："+(retest?"发现回踩":"等待回踩");
+
+ if(direction==="偏空"){
+ setSignal("AVOID BUY","宏观评分偏空");
+ return;
+ }
+
+ if(direction!=="偏多"){
+ setSignal("WAIT","宏观方向未确认");
+ return;
+ }
+
+ if(!session()){
+ setSignal("WAIT","非纽约常规交易时段");
+ return;
+ }
+
+ setSignal("PREPARE BUY","宏观偏多，等待有效技术确认");
+
+ if(!retest)return;
+
+ const lo=resistance;
+ const hi=retest.close;
+ const sl=Math.min(x.low,retest.low)-0.01;
+ const risk=hi-sl;
+
+ const sequenceOK=after.every((c,i)=>
+ i===0?Date.parse(c.datetime)===Date.parse(x.close_time):
+ Date.parse(c.close_time)-
+ Date.parse(after[i-1].close_time)===300000);
+
+ const held=after.filter(c=>
+ Date.parse(c.close_time)>=Date.parse(retest.close_time)
+ ).every(c=>c.low>sl&&c.close>=lo);
+
+ if(!sequenceOK||!held||risk<=0||
+ y.close<lo||y.close>hi){
+ $("plan").textContent="价格离开参考区间或结构失效，等待新机会";
+ return;
+ }
+
+ if(!session(new Date(Date.parse(x.close_time)-1))||
+ !session(new Date(retest.datetime))||
+ !session(new Date(Date.parse(retest.close_time)-1))){
+ return;
+ }
+
+ setSignal("ENTRY WATCH","宏观及技术条件满足；新闻仍需核实");
+
+ $("plan").textContent=
+ "方向：BUY WATCH"+
+ "\nEntry Zone："+fmt(lo)+" – "+fmt(hi)+
+ "\nSL："+fmt(sl)+
+ "\nTP1："+fmt(hi+risk)+
+ "\nTP2："+fmt(hi+2*risk)+
+ "\nTP3："+fmt(hi+3*risk)+
+ "\n失效条件：跌破 SL 或收盘失守突破位"+
+ "\n入场时间：无法保证"+
+ "\n风险：实验性参考计划，非实际订单";
+
+ }catch(e){
+ setSignal("WAIT","云端连接或分析失败");
+ $("price").textContent="--";
+ $("cloudStatus").textContent=e.message;
+ $("technical").textContent="数据未验证";
+ $("plan").textContent="无有效交易计划";
+ $("macroResult").textContent="数据未验证";
+ $("macroData").textContent="数据未验证";
+ $("levelResult").textContent="暂停检查";
+ }finally{
+ busy=false;
  }
 }
-smartAnalysis();
-setInterval(smartAnalysis,60000);
-</script></html>
+
+cloud();
+setInterval(cloud,60000);
+</script>
+</body>
+</html>
