@@ -24,16 +24,33 @@ def fred(series):
                 "api_key": FRED,
                 "file_type": "json",
                 "sort_order": "desc",
-                "limit": 10
+                "limit": 30
             }
         )
+        data = []
         for item in result["observations"]:
             if item["value"] != ".":
-                return {
+                data.append({
                     "value": float(item["value"]),
                     "date": item["date"]
-                }
-        return {"status": "Unavailable"}
+                })
+        if not data:
+            return {"status": "Unavailable"}
+
+        latest = data[0]
+        latest["change"] = None
+        latest["previous"] = None
+        latest["previous_value"] = None
+
+        if len(data) >= 2:
+            latest["previous_value"] = data[1]["value"]
+            latest["previous"] = data[1]["date"]
+            latest["change"] = round(
+                latest["value"] - data[1]["value"], 6
+            )
+
+        return latest
+
     except Exception as e:
         return {"status": type(e).__name__}
 
