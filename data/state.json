@@ -1,43 +1,67 @@
 {
-  "updated_myt": "2026-12-12T23:21:38.490679+08:00",
+  "updated_myt": "2026-12-12T23:58:10.439816+08:00",
   "gold": {
-    "price": 3729.49993,
-    "datetime": "2026-12-13 02:15:00",
+    "price": 3729.47194,
+    "datetime": "2026-12-13 02:45:00",
     "timezone": "Unknown",
     "source": "Twelve Data"
   },
   "macro": {
     "Brent": {
       "value": 101.36,
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "change": 6.17,
+      "previous": "2026-12-07",
+      "previous_value": 95.19
     },
     "WTI": {
       "value": 84.21,
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "change": 0.63,
+      "previous": "2026-12-07",
+      "previous_value": 83.58
     },
     "USD_Index": {
       "value": 124.5892,
-      "date": "2026-12-04"
+      "date": "2026-12-04",
+      "change": -0.0262,
+      "previous": "2026-12-03",
+      "previous_value": 124.6154
     },
     "Real_Yield_10Y": {
       "value": 2.8,
-      "date": "2026-12-10"
+      "date": "2026-12-10",
+      "change": -0.01,
+      "previous": "2026-12-09",
+      "previous_value": 2.81
     },
     "Inflation_10Y": {
       "value": 2.09,
-      "date": "2026-12-11"
+      "date": "2026-12-11",
+      "change": -0.04,
+      "previous": "2026-12-10",
+      "previous_value": 2.13
     },
     "Fed_Rate": {
       "value": 4.14,
-      "date": "2026-12-10"
+      "date": "2026-12-10",
+      "change": 0.25,
+      "previous": "2026-12-09",
+      "previous_value": 3.89
     },
     "CPI": {
       "value": 337.196,
-      "date": "2026-11-01"
+      "date": "2026-11-01",
+      "change": -0.28,
+      "previous": "2026-10-01",
+      "previous_value": 337.476
     },
     "Core_PCE": {
       "value": 131.312,
-      "date": "2026-10-01"
+      "date": "2026-10-01",
+      "change": 0.383,
+      "previous": "2026-09-01",
+      "previous_value": 130.929
     }
   }
 }
