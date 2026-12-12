@@ -10,5 +10,47 @@ function connect(){if(!v('api').trim()){$('apiStatus').textContent='请输入 AP
 
 let newsBusy=false,newsLast=0;
 async function newsRefresh(){if(newsBusy)return;let k=v('newsKey').trim();if(!k){$('newsStatus').textContent='请输入 NewsAPI Key';return}if(Date.now()-newsLast<300000){$('newsStatus').textContent='五分钟缓存保护';return}newsBusy=true;try{let u=new URL('https://newsapi.org/v2/everything');u.search=new URLSearchParams({q:'(gold OR XAUUSD OR oil OR inflation OR "Federal Reserve" OR Hormuz OR OPEC OR "real yields")',language:'en',domains:'reuters.com,apnews.com,cnbc.com,ft.com,wsj.com,kitco.com',from:new Date(Date.now()-86400000).toISOString(),sortBy:'publishedAt',pageSize:'50',apiKey:k});let r=await fetch(u),j=await r.json();if(!r.ok||j.status!=='ok')throw Error(j.message||'News API error');newsLast=Date.now();let seen=new Set(JSON.parse(localStorage.getItem('goldNewsSeen')||'[]')),list=$('newsList');list.replaceChildren();let count=0;for(let a of j.articles||[]){let t=Date.parse(a.publishedAt),age=Date.now()-t;if(!Number.isFinite(t)||age<0||age>86400000||!a.url||seen.has(a.url))continue;let url;try{url=new URL(a.url);if(url.protocol!=='https:')continue}catch{continue}let txt=(a.title+' '+(a.description||'')).toLowerCase();let bull=/rate cut|dollar weaken|lower yields|safe.haven|gold inflow/.test(txt),bear=/rate hike|hawkish|higher yields|stronger dollar|inflation surge/.test(txt),geo=/hormuz|middle east|shipping|iran|conflict/.test(txt),oil=/oil|brent|wti|opec/.test(txt);let tag=bull&&bear?'冲突线索':bull?'潜在利多线索':bear?'潜在利空线索':'待分类';if(geo||oil)tag+=' / 油价与避险需分别核实';let box=document.createElement('p'),link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.style.color='#eac56d';link.textContent=a.title||'新闻';box.append(document.createTextNode(myt(t)+' MYT | '+tag+' | '+(age<=3600000?'一小时内':'旧闻')+' | '+(a.source?.name||'来源待核实')+' '),link);list.append(box);seen.add(a.url);count++;}localStorage.setItem('goldNewsSeen',JSON.stringify([...seen].slice(-500)));$('newsStatus').textContent='新增候选新闻 '+count+' 条；未验证宏观触发，不自动发出交易警报。';}catch(e){$('newsStatus').textContent='新闻连接失败：'+e.message;}finally{newsBusy=false}}
-async function cloud(){try{let r=await fetch("./data/state.json",{cache:"no-store"});if(!r.ok)throw Error("未部署");$("cloudStatus").textContent=JSON.stringify(await r.json(),null,2)}catch(e){$("cloudStatus").textContent="云端连接失败: "+e.message}}
+async function cloud(){
+  const el=document.getElementById("cloudStatus");
+  try{
+    const r=await fetch("./data/state.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw Error("HTTP "+r.status);
+    const d=await r.json();
+    const age=(Date.now()-Date.parse(d.updated_myt))/60000;
+    const g=d.gold||{};
+    const p=Number(g.price);
+    let lines=[
+      "🟢 云端已连接",
+      "更新时间："+d.updated_myt,
+      "数据状态："+(Number.isFinite(age)&&age>=0&&age<=90?"正常":"需检查"),
+      "",
+      "黄金 XAU/USD："+(g.price!=null&&Number.isFinite(p)?p.toFixed(2):"暂无"),
+      "行情时间："+(g.datetime||"未知"),
+      "时区："+(g.timezone||"未知"),
+      "",
+      "【宏观经济数据】"
+    ];
+    const names={
+      Brent:"布伦特原油",
+      WTI:"WTI原油",
+      USD_Index:"美元指数",
+      Real_Yield_10Y:"10年实际利率",
+      Inflation_10Y:"10年通胀预期",
+      Fed_Rate:"美联储利率",
+      CPI:"消费者物价指数",
+      Core_PCE:"核心PCE指数"
+    };
+    for(const [k,v] of Object.entries(d.macro||{})){
+      lines.push((names[k]||k)+"："+(v.value??"暂无")+" | "+(v.date||"未知"));
+    }
+    lines.push("","入场条件：需独立验证");
+    el.textContent=lines.join("\n");
+  }catch(e){
+    el.textContent="🔴 云端连接失败："+e.message;
+  }
+}
+cloud();
+setInterval(cloud,60000);
+document.title="GOLD AI PRO V1.7 FREE";
+document.querySelector("h1").textContent="GOLD AI PRO V1.7 FREE";
 </script></html>
