@@ -1,353 +1,101 @@
-import os
-import json
-import math
-import urllib.request
-import urllib.parse
+import os,json,math,urllib.request,urllib.parse
 from pathlib import Path
-from datetime import datetime, timezone, timedelta
-
-FRED = os.getenv("FRED_API_KEY", "")
-TWELVE = os.getenv("TWELVE_DATA_API_KEY", "")
-MYT = timezone(timedelta(hours=8))
-
-def fetch(url, params):
-    query = urllib.parse.urlencode(params)
-    with urllib.request.urlopen(
-        url + "?" + query, timeout=20
-    ) as response:
-        result = json.load(response)
-
-    if result.get("status") == "error":
-        raise ValueError("API error")
-    return result
-
-def fred(series):
-    try:
-        result = fetch(
-            "https://api.stlouisfed.org/fred/series/observations",
-            {
-                "series_id": series,
-                "api_key": FRED,
-                "file_type": "json",
-                "sort_order": "desc",
-                "limit": 30
-            }
-        )
-
-        data = []
-        for item in result["observations"]:
-            if item["value"] != ".":
-                value = float(item["value"])
-                if math.isfinite(value):
-                    data.append({
-                        "value": value,
-                        "date": item["date"]
-                    })
-
-        if not data:
-            return {"status": "Unavailable"}
-
-        latest = dict(data[0])
-        latest["change"] = None
-        latest["previous"] = None
-        latest["previous_value"] = None
-        latest["history"] = data
-
-        if len(data) >= 2:
-            latest["previous_value"] = data[1]["value"]
-            latest["previous"] = data[1]["date"]
-            latest["change"] = round(
-                latest["value"] - data[1]["value"], 6
-            )
-
-        return latest
-
-    except Exception as e:
-        return {"status": type(e).__name__}
-
-def candles(interval, minutes):
-    try:
-        result = fetch(
-            "https://api.twelvedata.com/time_series",
-            {
-                "symbol": "XAU/USD",
-                "interval": interval,
-                "outputsize": 100,
-                "timezone": "UTC",
-                "apikey": TWELVE
-            }
-        )
-
-        now = datetime.now(timezone.utc)
-        data = {}
-
-        for c in result["values"]:
-            try:
-                t = datetime.fromisoformat(c["datetime"])
-                if t.tzinfo is None:
-                    t = t.replace(tzinfo=timezone.utc)
-
-                end = t + timedelta(minutes=minutes)
-
-                if end > now:
-                    continue
-
-                o = float(c["open"])
-                h = float(c["high"])
-                l = float(c["low"])
-                p = float(c["close"])
-
-                if not all(
-                    math.isfinite(x) and x > 0
-                    for x in [o, h, l, p]
-                ):
-                    continue
-
-                if h < max(o, p) or l > min(o, p):
-                    continue
-
-                data[t.isoformat()] = {
-                    "datetime": t.isoformat(),
-                    "close_time": end.isoformat(),
-                    "datetime_myt": t.astimezone(MYT).isoformat(),
-                    "open": o,
-                    "high": h,
-                    "low": l,
-                    "close": p
-                }
-
-            except (ValueError, KeyError, TypeError):
-                continue
-
-        rows = sorted(
-            data.values(),
-            key=lambda x: x["datetime"]
-        )
-
-        if len(rows) < 20:
-            return {
-                "status": "Insufficient candles",
-                "count": len(rows)
-            }
-
-        last = rows[-1]
-        end = datetime.fromisoformat(last["close_time"])
-        age = (now - end).total_seconds() / 60
-
-        return {
-            "status": "OK",
-            "timezone": "UTC",
-            "count": len(rows),
-            "age_minutes": round(age, 2),
-            "fresh": 0 <= age <= minutes * 2,
-            "values": rows
-        }
-
-    except Exception as e:
-        return {"status": type(e).__name__}
-
-def gold(m15):
-    if m15.get("status") != "OK":
-        return {"status": "Unavailable"}
-
-    c = m15["values"][-1]
-
-    return {
-        "price": c["close"],
-        "datetime": c["datetime"],
-        "datetime_myt": c["datetime_myt"],
-        "timezone": "UTC",
-        "source": "Twelve Data",
-        "fresh": m15["fresh"],
-        "price_type": "Closed M15 candle"
-    }
-
-def macro_analysis(macro):
-    score = 0
-    valid = 0
-    details = []
-    today = datetime.now(MYT).date()
-
-    rules = [
-        ("USD_Index", 0.05, 7),
-        ("Real_Yield_10Y", 0.02, 5),
-        ("Fed_Rate", 0.05, 5)
-    ]
-
-    for name, threshold, max_age in rules:
-        item = macro.get(name, {})
-        change = item.get("change")
-
-        try:
-            age = (
-                today - datetime.fromisoformat(
-                    item["date"]
-                ).date()
-            ).days
-        except Exception:
-            age = 999
-
-        if change is None or not 0 <= age <= max_age:
-            details.append({
-                "indicator": name,
-                "status": "数据不足或过期"
-            })
-            continue
-
-        valid += 1
-        point = 0
-
-        if change <= -threshold:
-            point = 1
-        elif change >= threshold:
-            point = -1
-
-        score += point
-
-        details.append({
-            "indicator": name,
-            "change": change,
-            "score": point,
-            "age_days": age
-        })
-
-    if valid < 3:
-        direction = "数据不足"
-    elif score >= 2:
-        direction = "偏多"
-    elif score <= -2:
-        direction = "偏空"
-    else:
-        direction = "中性或混合"
-
-    return {
-        "direction": direction,
-        "score": score if valid == 3 else None,
-        "valid": valid,
-        "total": 3,
-        "details": details,
-        "method": "Heuristic score, not win probability"
-    }
-
-def technical(m15, m5):
-    result = {
-        "M15": "未验证",
-        "M5": "未验证",
-        "signal": "WAIT",
-        "entry_zone": None,
-        "SL": None,
-        "TP": None
-    }
-
-    if not m15.get("fresh") or not m5.get("fresh"):
-        result["reason"] = "行情过期或不足"
-        return result
-
-    a = m15["values"]
-    b = m5["values"]
-
-    last = a[-1]
-    previous = a[-6:-1]
-
-    resistance = max(c["high"] for c in previous)
-    support = min(c["low"] for c in previous)
-
-    result["support"] = support
-    result["resistance"] = resistance
-
-    bullish = (
-        last["close"] > resistance
-        and last["close"] > last["open"]
-    )
-
-    bearish = (
-        last["close"] < support
-        and last["close"] < last["open"]
-    )
-
-    if bullish:
-        result["M15"] = "多头突破"
-        level = resistance
-    elif bearish:
-        result["M15"] = "空头突破"
-        level = support
-    else:
-        result["M15"] = "未确认突破"
-        return result
-
-    after = [
-        c for c in b
-        if c["datetime"] >= last["close_time"]
-    ]
-
-    if not after:
-        result["M5"] = "等待突破后回踩"
-        return result
-
-    c = after[-1]
-    tolerance = level * 0.0005
-
-    if bullish:
-        retest = (
-            level - tolerance <= c["low"]
-            <= level + tolerance
-            and c["close"] > level
-            and c["close"] > c["open"]
-        )
-    else:
-        retest = (
-            level - tolerance <= c["high"]
-            <= level + tolerance
-            and c["close"] < level
-            and c["close"] < c["open"]
-        )
-
-    result["M5"] = (
-        "回踩条件满足" if retest else "等待回踩"
-    )
-
-    if retest:
-        result["technical_candidate"] = (
-            "BUY WATCH" if bullish else "SELL WATCH"
-        )
-        result["reference_level"] = round(level, 2)
-
-    return result
-
-macro = {
-    "Brent": fred("DCOILBRENTEU"),
-    "WTI": fred("DCOILWTICO"),
-    "USD_Index": fred("DTWEXBGS"),
-    "Real_Yield_10Y": fred("DFII10"),
-    "Inflation_10Y": fred("T10YIE"),
-    "Fed_Rate": fred("DFF"),
-    "CPI": fred("CPIAUCSL"),
-    "Core_PCE": fred("PCEPILFE")
-}
-
-m15 = candles("15min", 15)
-m5 = candles("5min", 5)
-
-state = {
-    "version": "2.0",
-    "updated_myt": datetime.now(MYT).isoformat(),
-    "gold": gold(m15),
-    "macro": macro,
-    "macro_analysis": macro_analysis(macro),
-    "technical": technical(m15, m5),
-    "candles": {
-        "M15": m15,
-        "M5": m5
-    }
-}
-
-Path("data").mkdir(exist_ok=True)
-
-Path("data/state.json").write_text(
-    json.dumps(state, indent=2, ensure_ascii=False),
-    encoding="utf-8"
-)
-
-print("GOLD AI PRO V2.0")
-print("Market data retrieval completed.")
-print(json.dumps(state, indent=2, ensure_ascii=False))
+from datetime import datetime,timezone,timedelta
+from zoneinfo import ZoneInfo
+MYT=timezone(timedelta(hours=8)); UTC=timezone.utc
+FRED=os.getenv('FRED_API_KEY',''); TWELVE=os.getenv('TWELVE_DATA_API_KEY',''); NEWS=os.getenv('NEWS_API_KEY','')
+LEVELS=[4350,4380,4403,4450,4500]
+def now(): return datetime.now(UTC)
+def dt(s):
+ t=datetime.fromisoformat(s.replace('Z','+00:00')); return t if t.tzinfo else t.replace(tzinfo=UTC)
+def session(t):
+ t=t.astimezone(ZoneInfo('America/New_York')); return t.weekday()<5 and 570<=t.hour*60+t.minute<960
+def fetch(url,p):
+ with urllib.request.urlopen(url+'?'+urllib.parse.urlencode(p),timeout=20) as r: d=json.load(r)
+ if d.get('status')=='error' or 'error_code' in d: raise ValueError('API error')
+ return d
+def fred(s):
+ try:
+  a=[{'value':float(x['value']),'date':x['date']} for x in fetch('https://api.stlouisfed.org/fred/series/observations',{'series_id':s,'api_key':FRED,'file_type':'json','sort_order':'desc','limit':30})['observations'] if x['value']!='.']; a=[x for x in a if math.isfinite(x['value'])]; x=dict(a[0]); x.update(history=a,change=round(x['value']-a[1]['value'],6) if len(a)>1 else None,previous=a[1]['date'] if len(a)>1 else None,previous_value=a[1]['value'] if len(a)>1 else None); return x
+ except Exception as e:return {'status':type(e).__name__}
+def candles(interval,n):
+ try:
+  raw=fetch('https://api.twelvedata.com/time_series',{'symbol':'XAU/USD','interval':interval,'outputsize':100,'timezone':'UTC','apikey':TWELVE})['values']; rows={}
+  for c in raw:
+   try:
+    t=dt(c['datetime']); end=t+timedelta(minutes=n); o,h,l,p=[float(c[k]) for k in ('open','high','low','close')]
+    if end>now() or not all(math.isfinite(v) and v>0 for v in (o,h,l,p)) or h<max(o,p) or l>min(o,p):continue
+    rows[t.isoformat()]={'datetime':t.isoformat(),'close_time':end.isoformat(),'datetime_myt':t.astimezone(MYT).isoformat(),'open':o,'high':h,'low':l,'close':p}
+   except (ValueError,KeyError,TypeError):continue
+  a=sorted(rows.values(),key=lambda x:x['datetime']); age=(now()-dt(a[-1]['close_time'])).total_seconds()/60
+  return {'status':'OK' if len(a)>=20 else 'Insufficient candles','values':a,'count':len(a),'age_minutes':round(age,2),'fresh':len(a)>=20 and 0<=age<=2*n,'timezone':'UTC'}
+ except Exception as e:return {'status':type(e).__name__,'fresh':False,'values':[]}
+def macro_analysis(m):
+ details=[]; score=0; valid=0
+ for k,threshold,days in [('USD_Index',.05,7),('Real_Yield_10Y',.02,5),('Fed_Rate',.05,5)]:
+  x=m.get(k,{})
+  try:
+   age=(now().astimezone(MYT).date()-dt(x['date']).date()).days; c=x['change']; assert c is not None and 0<=age<=days
+   p=1 if c<=-threshold else -1 if c>=threshold else 0; score+=p;valid+=1;details.append({'indicator':k,'score':p,'age_days':age,'change':c})
+  except Exception:details.append({'indicator':k,'status':'数据不足或过期'})
+ return {'direction':'数据不足' if valid<3 else '偏多' if score>=2 else '偏空' if score<=-2 else '中性或混合','score':score if valid==3 else None,'valid':valid,'total':3,'details':details}
+def news():
+ if not NEWS:return {'status':'未配置 NEWS_API_KEY','items':[]}
+ try:
+  a=fetch('https://newsapi.org/v2/everything',{'q':'(gold OR dollar OR oil) AND (Fed OR inflation OR yield OR OPEC OR conflict)','from':(now()-timedelta(hours=1)).isoformat(),'sortBy':'publishedAt','language':'en','pageSize':30,'apiKey':NEWS})['articles']; out=[]; seen=set()
+  for x in a:
+   u=x.get('url',''); title=x.get('title',''); host=urllib.parse.urlparse(u).hostname or ''; age=(now()-dt(x['publishedAt'])).total_seconds()/60
+   if not 0<=age<=60 or not any(host==h or host.endswith('.'+h) for h in ['reuters.com','apnews.com','cnbc.com','federalreserve.gov','eia.gov','opec.org']) or title.lower() in seen:continue
+   seen.add(title.lower()); out.append({'title':title,'url':u,'publishedAt':x['publishedAt'],'status':'待独立核实','impact':'未确认'})
+  return {'status':'已检索，非独立验证','items':out}
+ except Exception as e:return {'status':type(e).__name__,'items':[]}
+def contiguous(a,n):return all((dt(y['close_time'])-dt(x['close_time'])).total_seconds()==n*60 for x,y in zip(a,a[1:]))
+def technical(a,b,m,t=None):
+ t=t or now(); r={'signal':'WAIT','M15':'未验证','M5':'未验证','entry_zone':None,'SL':None,'TP':None,'readiness':0,'checks':{},'reason':'行情过期或不足'}
+ if not a.get('fresh') or not b.get('fresh'):return r
+ A=a['values'];B=b['values']; y=B[-1]; p=y['close']; prev=A[-21:-1]; support=min(c['low'] for c in prev); resistance=max(c['high'] for c in prev); atr=sum(c['high']-c['low'] for c in A[-14:])/14
+ side='BUY' if m['direction']=='偏多' else 'SELL' if m['direction']=='偏空' else None
+ r.update(support=support,resistance=resistance,range_proxy=atr,side=side,early_zone=[round(support,2),round(support+atr,2)] if side=='BUY' else [round(resistance-atr,2),round(resistance,2)] if side=='SELL' else None)
+ checks={'行情有效':True,'宏观方向':bool(side),'纽约时段':session(t),'接近观察区域':bool(side and (abs(p-support)<=atr if side=='BUY' else abs(p-resistance)<=atr)),'M15确认':False,'M5回踩':False,'结构有效':False};r['checks']=checks
+ for i in range(len(A)-1,max(4,len(A)-4),-1):
+  x=A[i]; prev=A[i-5:i]; hi=max(c['high'] for c in prev);lo=min(c['low'] for c in prev)
+  if not contiguous(prev+[x],15) or not 0<=(t-dt(x['close_time'])).total_seconds()<=2700:continue
+  s='BUY' if x['close']>hi and x['close']>x['open'] else 'SELL' if x['close']<lo and x['close']<x['open'] else None
+  if not s or s!=side:continue
+  level=hi if s=='BUY' else lo; tol=level*.0005;checks['M15确认']=True;r['M15']=s+' 突破';r['reference_level']=level
+  after=[c for c in B if dt(c['datetime'])>=dt(x['close_time'])];r['M5']='等待回踩'
+  if not after or dt(after[0]['datetime'])!=dt(x['close_time']) or not contiguous(after,5):break
+  for j,c in enumerate(after):
+   if not 0<=(t-dt(c['close_time'])).total_seconds()<=1800:continue
+   buy=s=='BUY'; hit=abs((c['low'] if buy else c['high'])-level)<=tol and (c['close']>level and c['close']>c['open'] if buy else c['close']<level and c['close']<c['open'])
+   if not hit:continue
+   checks['M5回踩']=True;r['M5']='回踩确认';sl=min(x['low'],c['low'])-.01 if buy else max(x['high'],c['high'])+.01; low,high=sorted([level,c['close']]); entry=high if buy else low;risk=abs(entry-sl)
+   held=all(z['low']>sl and z['close']>=level if buy else z['high']<sl and z['close']<=level for z in after[j:]); checks['结构有效']=held and low<=p<=high and risk>0 and all(session(dt(z['close_time'])-timedelta(seconds=1)) for z in [x,c]);
+   if checks['结构有效'] and checks['纽约时段']:
+    r.update(signal=s+' WATCH',entry_zone=[round(low,2),round(high,2)],SL=round(sl,2),TP=[round(entry+(1 if buy else -1)*risk*k,2) for k in (1,2,3)],reason='技术与宏观一致；新闻未独立验证',setup_id=s+':'+x['close_time'])
+   break
+  break
+ if r['M15']=='未验证':r['M15']='未确认方向突破'
+ if r['signal']=='WAIT':
+  r['reason']='等待宏观、时段或技术条件'
+  if side and checks['纽约时段'] and (checks['接近观察区域'] or checks['M15确认']):r['signal']='PREPARE '+side
+ r['readiness']=round(100*sum(checks.values())/len(checks));return r
+def main():
+ macro={k:fred(v) for k,v in {'Brent':'DCOILBRENTEU','WTI':'DCOILWTICO','USD_Index':'DTWEXBGS','Real_Yield_10Y':'DFII10','Inflation_10Y':'T10YIE','Fed_Rate':'DFF','CPI':'CPIAUCSL','Core_PCE':'PCEPILFE'}.items()}; a=candles('15min',15);b=candles('5min',5);m=macro_analysis(macro);g={};
+ if a.get('values'):
+  c=a['values'][-1];g={'price':c['close'],'datetime':c['datetime'],'close_time':c['close_time'],'source':'Twelve Data','fresh':a['fresh'],'price_type':'Closed M15 candle'}
+ path=Path('data/state.json');old={}
+ try:old=json.loads(path.read_text())
+ except Exception:pass
+ history=old.get('level_history',{}); events=[]
+ if b.get('fresh'):
+  for x,y in zip(b['values'],b['values'][1:]):
+   t=dt(y['close_time']);age=(now()-t).total_seconds()/60
+   if not 0<=age<=60 or not session(dt(y['datetime'])) or not session(t-timedelta(seconds=1)) or not contiguous([x,y],5):continue
+   for l in LEVELS:
+    direction='UP' if x['close']<l<=y['close'] else 'DOWN' if x['close']>l>=y['close'] else None; key=str(l)
+    if direction and t.isoformat()>history.get(key,{}).get('time',''):
+     prior=history.get(key,{}).get('direction');history[key]={'time':t.isoformat(),'direction':direction}
+     if prior!=direction:events.append({'level':l,'direction':direction,'time':t.isoformat()})
+ state={'version':'2.1','updated_myt':now().astimezone(MYT).isoformat(),'gold':g,'macro':macro,'macro_analysis':m,'technical':technical(a,b,m),'candles':{'M15':a,'M5':b},'news':news(),'level_history':history,'level_events':events,'previous_update':old.get('updated_myt')};path.parent.mkdir(exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2));print('GOLD AI PRO V2.1',state['technical']['signal'])
+if __name__=='__main__':main()
