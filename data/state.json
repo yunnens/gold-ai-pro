@@ -1,6 +1,6 @@
 {
-  "version": "2.3",
-  "updated_myt": "2026-12-13T10:11:40.556112+08:00",
+  "version": "2.4",
+  "updated_myt": "2026-12-13T10:25:51.914111+08:00",
   "gold": {
     "price": 3729.23731,
     "datetime": "2026-12-11T21:45:00+00:00",
@@ -1957,8 +1957,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1691.68,
-      "rejected_closed_market": 129,
+      "age_minutes": 1705.86,
+      "rejected_closed_market": 130,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -2867,8 +2867,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1691.68,
-      "rejected_closed_market": 339,
+      "age_minutes": 1705.87,
+      "rejected_closed_market": 341,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -2877,418 +2877,157 @@
     "status": "已检索，非独立验证",
     "items": [
       {
-        "title": "Kerr states case for Sports Personality of the Year after 'one heck of a year'",
-        "url": "https://www.bbc.com/news/articles/cx62p1mzq43no",
-        "source": "www.bbc.com",
-        "publishedAt": "2026-12-11T22:53:36+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "SR 26-11",
-        "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2611.htm",
-        "source": "www.federalreserve.gov",
-        "publishedAt": "2026-12-11T19:52:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "USA draw rivals Sweden at FIFA Women’s World Cup 2027",
-        "url": "https://www.aljazeera.com/sports/2026/12/11/usa-draw-rivals-sweden-at-fifa-womens-world-cup-2027",
-        "source": "www.aljazeera.com",
-        "publishedAt": "2026-12-11T19:15:51+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Cook, Continuous Improvement in Financial Stability Analysis",
-        "url": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
-        "source": "www.federalreserve.gov",
-        "publishedAt": "2026-12-11T19:15:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
-        "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T18:52:51+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：原油。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "US House passes a 5-year farm bill with rare buy-in from both parties",
-        "url": "https://www.aljazeera.com/economy/2026/12/11/us-house-passes-a-5-year-farm-bill-with-rare-buy-in-from-both-parties",
-        "source": "www.aljazeera.com",
-        "publishedAt": "2026-12-11T18:31:54+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
-        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
-        "source": "www.federalreserve.gov",
-        "publishedAt": "2026-12-11T18:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：美联储与利率、通胀。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "FEDS Note: Consumer Sentiment Still Matters: How Consumers Responded to the 2025 Tariffs",
-        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/consumer-sentiment-still-matters-how-consumers-responded-to-the-2025-tariffs-20261211.html",
-        "source": "www.federalreserve.gov",
-        "publishedAt": "2026-12-11T18:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：美联储与利率。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
         "title": "FEDS Note: Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
         "url": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
         "source": "www.federalreserve.gov",
+        "publisher": "federalreserve.gov",
         "publishedAt": "2026-12-11T18:00:00+00:00",
         "category": "background",
         "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：美联储与利率、通胀。仅凭标题无法确定黄金影响。",
+        "status": "单来源待核实",
+        "topics": [
+          "美国经济数据",
+          "原油供应"
+        ],
+        "relevance": 75,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：美国经济数据、原油供应。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Lisa Cook lawyer questions DOJ's role in Trump committee's hearing",
-        "url": "https://www.cnbc.com/2026/12/11/lisa-cook-trump-hearing-doj-hassett.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T17:46:22+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Russia’s Lavrov: West has been ‘absolutely hypocritical’ on Ukraine",
-        "url": "https://www.aljazeera.com/video/the-bottom-line/2026/12/11/russias-lavrov-west-has-been-absolutely-hypocritical-on-ukraine",
-        "source": "www.aljazeera.com",
-        "publishedAt": "2026-12-11T17:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
-        "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T16:23:44+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：美联储与利率、通胀。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
       },
       {
         "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
         "source": "www.federalreserve.gov",
+        "publisher": "federalreserve.gov",
         "publishedAt": "2026-12-11T16:00:00+00:00",
         "category": "background",
         "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：美联储与利率。仅凭标题无法确定黄金影响。",
+        "status": "单来源待核实",
+        "topics": [
+          "利率政策"
+        ],
+        "relevance": 75,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Value investing has a huge lead over growth stocks in 2026 market. Is there still time to make a shift?",
-        "url": "https://www.cnbc.com/2026/12/11/value-growth-stocks-investing.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T14:56:56+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
-        "url": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T14:04:45+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Support for government stock-trading ban and corruption concerns grip post-election America, CNBC survey finds",
-        "url": "https://www.cnbc.com/2026/12/11/government-stock-trading-ban-cnbc-survey.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T13:29:35+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "All you need to know about Sports Personality of the Year 2026",
-        "url": "https://www.bbc.com/sport/articles/cwq6ejvl7dpdo",
-        "source": "www.bbc.com",
-        "publishedAt": "2026-12-11T13:14:47+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Knights sign experienced prop Lisone",
-        "url": "https://www.bbc.com/sport/rugby-league/articles/crjeqg5zn572o",
-        "source": "www.bbc.com",
-        "publishedAt": "2026-12-11T12:36:13+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Nvidia-backed Nscale signed $100 billion in AI deals. Now it’s scrambling for financing",
-        "url": "https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T12:05:24+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
       },
       {
         "title": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
         "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
         "source": "www.cnbc.com",
+        "publisher": "cnbc.com",
         "publishedAt": "2026-12-11T12:03:29+00:00",
         "category": "background",
         "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：美联储与利率。仅凭标题无法确定黄金影响。",
+        "status": "单来源待核实",
+        "topics": [
+          "利率政策"
+        ],
+        "relevance": 75,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Tech sell-off hits global stocks and oil plunges to multi-month lows",
-        "url": "https://www.cnbc.com/2026/12/11/briefing-room-tech-selloff-stocks.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T11:51:30+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：原油。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Iran’s 24-month Hormuz ban on ships visiting Israeli ports: What we know",
-        "url": "https://www.aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know",
-        "source": "www.aljazeera.com",
-        "publishedAt": "2026-12-11T11:05:38+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "England, Spain and Kaka - what to expect from Women's World Cup draw",
-        "url": "https://www.bbc.com/sport/football/articles/cmd71pzd7x1yo",
-        "source": "www.bbc.com",
-        "publishedAt": "2026-12-11T09:36:32+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "IEA cuts 2027 oil supply outlook as tanker attacks threaten recovery",
-        "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T09:06:34+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：原油。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Why Oliveira's UFC return means more after team-mate's death",
-        "url": "https://www.bbc.com/sport/mixed-martial-arts/articles/c689433knq9eo",
-        "source": "www.bbc.com",
-        "publishedAt": "2026-12-11T08:25:09+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
       },
       {
         "title": "Asia’s stock markets plunge as AI, interest rate fears rattle investors",
         "url": "https://www.aljazeera.com/economy/2026/12/11/asias-stock-markets-plunge-as-ai-interest-rate-fears-rattle-investors",
         "source": "www.aljazeera.com",
+        "publisher": "aljazeera.com",
         "publishedAt": "2026-12-11T07:59:56+00:00",
         "category": "background",
         "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：美联储与利率。仅凭标题无法确定黄金影响。",
+        "status": "单来源待核实",
+        "topics": [
+          "利率政策"
+        ],
+        "relevance": 75,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
       },
       {
-        "title": "Indian investors pull out from domestic stock market as foreign capital makes record comeback",
-        "url": "https://www.cnbc.com/2026/12/11/india-nifty-50-foreign-capital-ai.html",
+        "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
+        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
+        "source": "www.federalreserve.gov",
+        "publisher": "federalreserve.gov",
+        "publishedAt": "2026-12-11T18:00:00+00:00",
+        "category": "background",
+        "new_candidate": false,
+        "status": "单来源待核实",
+        "topics": [
+          "美国经济数据"
+        ],
+        "relevance": 70,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
+        "impact": "未确认/混合",
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
+      },
+      {
+        "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
+        "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
         "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T07:02:01+00:00",
+        "publisher": "cnbc.com",
+        "publishedAt": "2026-12-11T16:23:44+00:00",
         "category": "background",
         "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
+        "status": "单来源待核实",
+        "topics": [
+          "美国经济数据"
+        ],
+        "relevance": 70,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
       },
       {
-        "title": "Repsol, Reliance, ONGC close to signing Venezuela oil deal",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-10/repsol-reliance-ongc-close-to-signing-joint-venezuela-oil-deal",
-        "source": "www.bloomberg.com",
-        "publishedAt": "2026-12-11T06:33:24+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：原油。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Team UK squad for Invictus Games to be announced",
-        "url": "https://www.bbc.com/news/articles/cm15eywp4yx8o",
-        "source": "www.bbc.com",
-        "publishedAt": "2026-12-11T06:04:49+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Can a government-backed telecoms company weaken Yemen’s Houthis?",
-        "url": "https://www.aljazeera.com/news/2026/12/11/can-a-government-backed-telecoms-company-weaken-yemens-houthis",
-        "source": "www.aljazeera.com",
-        "publishedAt": "2026-12-11T05:04:56+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Oil falls after U.S. House vote to curb Iran war, Netanyahu ouster",
-        "url": "https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html",
+        "title": "IEA cuts 2027 oil supply outlook as tanker attacks threaten recovery",
+        "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
         "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T04:49:14+00:00",
+        "publisher": "cnbc.com",
+        "publishedAt": "2026-12-11T09:06:34+00:00",
         "category": "background",
         "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：原油、地缘风险。仅凭标题无法确定黄金影响。",
+        "status": "单来源待核实",
+        "topics": [
+          "原油供应"
+        ],
+        "relevance": 65,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：原油供应。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Oil prices slide as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-        "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-        "source": "www.cnbc.com",
-        "publishedAt": "2026-12-11T04:27:10+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：原油、地缘风险。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
-      },
-      {
-        "title": "Fury v Joshua - Cardiff's big fight-night history",
-        "url": "https://www.bbc.com/sport/boxing/articles/cmqx5180qpjno",
-        "source": "www.bbc.com",
-        "publishedAt": "2026-12-11T04:10:49+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "待独立核实",
-        "summary_zh": "标题主题：其他宏观新闻。仅凭标题无法确定黄金影响。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题规则摘要，非全文翻译或独立核实"
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
       }
     ],
     "diagnostics": {
-      "api_total": 33,
-      "received": 33,
+      "api_total": 17,
+      "received": 17,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
+      "rejected_relevance": 10,
       "fresh": 0,
       "delayed": 0,
-      "background": 33
+      "background": 7
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-13T10:11:21.347549+08:00"
+  "previous_update": "2026-12-13T10:11:40.556112+08:00"
 }
