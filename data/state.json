@@ -1,10 +1,10 @@
 {
   "version": "2.1",
-  "updated_myt": "2026-12-13T09:29:42.765391+08:00",
+  "updated_myt": "2026-12-13T09:30:55.310083+08:00",
   "gold": {
-    "price": 3729.76805,
-    "datetime": "2026-12-13T01:00:00+00:00",
-    "close_time": "2026-12-13T01:15:00+00:00",
+    "price": 3729.77271,
+    "datetime": "2026-12-13T01:15:00+00:00",
+    "close_time": "2026-12-13T01:30:00+00:00",
     "source": "Twelve Data",
     "fresh": true,
     "price_type": "Closed M15 candle"
@@ -1054,8 +1054,8 @@
     },
     "reason": "等待宏观、时段或技术条件",
     "support": 3729.25483,
-    "resistance": 3729.95081,
-    "range_proxy": 0.2544307142857828,
+    "resistance": 3729.95098,
+    "range_proxy": 0.2545407142857649,
     "side": null,
     "early_zone": null
   },
@@ -1953,10 +1953,19 @@
           "high": 3729.95098,
           "low": 3729.73165,
           "close": 3729.76805
+        },
+        {
+          "datetime": "2026-12-13T01:15:00+00:00",
+          "close_time": "2026-12-13T01:30:00+00:00",
+          "datetime_myt": "2026-12-13T09:15:00+08:00",
+          "open": 3729.78318,
+          "high": 3729.95027,
+          "low": 3729.72752,
+          "close": 3729.77271
         }
       ],
-      "count": 99,
-      "age_minutes": 14.71,
+      "count": 100,
+      "age_minutes": 0.92,
       "fresh": true,
       "timezone": "UTC"
     },
@@ -2853,10 +2862,19 @@
           "high": 3729.91235,
           "low": 3729.78298,
           "close": 3729.85264
+        },
+        {
+          "datetime": "2026-12-13T01:25:00+00:00",
+          "close_time": "2026-12-13T01:30:00+00:00",
+          "datetime_myt": "2026-12-13T09:25:00+08:00",
+          "open": 3729.78318,
+          "high": 3729.95027,
+          "low": 3729.72932,
+          "close": 3729.77271
         }
       ],
-      "count": 99,
-      "age_minutes": 4.71,
+      "count": 100,
+      "age_minutes": 0.92,
       "fresh": true,
       "timezone": "UTC"
     }
@@ -2867,5 +2885,5 @@
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-13T08:44:25.729222+08:00"
+  "previous_update": "2026-12-13T09:29:42.765391+08:00"
 }
