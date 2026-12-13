@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-13T06:23:46.632118+00:00",
+    "checked_at": "2026-12-13T22:47:56.173795+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-13T14:23:46.632132+08:00",
+  "updated_myt": "2026-12-14T06:47:56.173807+08:00",
   "gold": {
     "price": 3729.23731,
     "datetime": "2026-12-11T21:45:00+00:00",
@@ -1407,8 +1407,12 @@
     },
     "FOMC_Target_Upper": {
       "value": 4.25,
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "history": [
+        {
+          "value": 4.25,
+          "date": "2026-12-13"
+        },
         {
           "value": 4.25,
           "date": "2026-12-12"
@@ -1524,20 +1528,20 @@
         {
           "value": 4.0,
           "date": "2026-11-14"
-        },
-        {
-          "value": 4.0,
-          "date": "2026-11-13"
         }
       ],
       "change": 0.0,
-      "previous": "2026-12-11",
+      "previous": "2026-12-12",
       "previous_value": 4.25
     },
     "FOMC_Target_Lower": {
       "value": 4.0,
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "history": [
+        {
+          "value": 4.0,
+          "date": "2026-12-13"
+        },
         {
           "value": 4.0,
           "date": "2026-12-12"
@@ -1653,14 +1657,10 @@
         {
           "value": 3.75,
           "date": "2026-11-14"
-        },
-        {
-          "value": 3.75,
-          "date": "2026-11-13"
         }
       ],
       "change": 0.0,
-      "previous": "2026-12-11",
+      "previous": "2026-12-12",
       "previous_value": 4.0
     }
   },
@@ -2612,1077 +2612,97 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1943.78,
-      "rejected_closed_market": 142,
+      "age_minutes": 2927.94,
+      "rejected_closed_market": 208,
       "fresh": false,
       "timezone": "UTC"
     },
     "M5": {
-      "status": "OK",
-      "values": [
-        {
-          "datetime": "2026-12-11T13:40:00+00:00",
-          "close_time": "2026-12-11T13:45:00+00:00",
-          "datetime_myt": "2026-12-11T21:40:00+08:00",
-          "open": 3728.7542,
-          "high": 3729.15621,
-          "low": 3722.59241,
-          "close": 3722.72965
-        },
-        {
-          "datetime": "2026-12-11T13:45:00+00:00",
-          "close_time": "2026-12-11T13:50:00+00:00",
-          "datetime_myt": "2026-12-11T21:45:00+08:00",
-          "open": 3722.95686,
-          "high": 3726.47662,
-          "low": 3721.85155,
-          "close": 3723.93814
-        },
-        {
-          "datetime": "2026-12-11T13:50:00+00:00",
-          "close_time": "2026-12-11T13:55:00+00:00",
-          "datetime_myt": "2026-12-11T21:50:00+08:00",
-          "open": 3724.97055,
-          "high": 3724.97055,
-          "low": 3722.731,
-          "close": 3722.8421
-        },
-        {
-          "datetime": "2026-12-11T13:55:00+00:00",
-          "close_time": "2026-12-11T14:00:00+00:00",
-          "datetime_myt": "2026-12-11T21:55:00+08:00",
-          "open": 3722.82749,
-          "high": 3724.11738,
-          "low": 3720.0997,
-          "close": 3720.30377
-        },
-        {
-          "datetime": "2026-12-11T14:00:00+00:00",
-          "close_time": "2026-12-11T14:05:00+00:00",
-          "datetime_myt": "2026-12-11T22:00:00+08:00",
-          "open": 3720.63277,
-          "high": 3723.70136,
-          "low": 3719.89111,
-          "close": 3720.37344
-        },
-        {
-          "datetime": "2026-12-11T14:05:00+00:00",
-          "close_time": "2026-12-11T14:10:00+00:00",
-          "datetime_myt": "2026-12-11T22:05:00+08:00",
-          "open": 3721.31607,
-          "high": 3721.31607,
-          "low": 3715.76047,
-          "close": 3716.31657
-        },
-        {
-          "datetime": "2026-12-11T14:10:00+00:00",
-          "close_time": "2026-12-11T14:15:00+00:00",
-          "datetime_myt": "2026-12-11T22:10:00+08:00",
-          "open": 3717.51097,
-          "high": 3718.03064,
-          "low": 3712.64154,
-          "close": 3717.3986
-        },
-        {
-          "datetime": "2026-12-11T14:15:00+00:00",
-          "close_time": "2026-12-11T14:20:00+00:00",
-          "datetime_myt": "2026-12-11T22:15:00+08:00",
-          "open": 3715.79228,
-          "high": 3728.38099,
-          "low": 3714.76611,
-          "close": 3728.07601
-        },
-        {
-          "datetime": "2026-12-11T14:20:00+00:00",
-          "close_time": "2026-12-11T14:25:00+00:00",
-          "datetime_myt": "2026-12-11T22:20:00+08:00",
-          "open": 3727.64992,
-          "high": 3733.01478,
-          "low": 3726.95704,
-          "close": 3732.60762
-        },
-        {
-          "datetime": "2026-12-11T14:25:00+00:00",
-          "close_time": "2026-12-11T14:30:00+00:00",
-          "datetime_myt": "2026-12-11T22:25:00+08:00",
-          "open": 3731.64576,
-          "high": 3733.01471,
-          "low": 3723.5083,
-          "close": 3727.29108
-        },
-        {
-          "datetime": "2026-12-11T14:30:00+00:00",
-          "close_time": "2026-12-11T14:35:00+00:00",
-          "datetime_myt": "2026-12-11T22:30:00+08:00",
-          "open": 3725.33621,
-          "high": 3730.76722,
-          "low": 3721.76114,
-          "close": 3722.11958
-        },
-        {
-          "datetime": "2026-12-11T14:35:00+00:00",
-          "close_time": "2026-12-11T14:40:00+00:00",
-          "datetime_myt": "2026-12-11T22:35:00+08:00",
-          "open": 3722.65396,
-          "high": 3723.98289,
-          "low": 3715.12427,
-          "close": 3719.7006
-        },
-        {
-          "datetime": "2026-12-11T14:40:00+00:00",
-          "close_time": "2026-12-11T14:45:00+00:00",
-          "datetime_myt": "2026-12-11T22:40:00+08:00",
-          "open": 3718.93996,
-          "high": 3721.44945,
-          "low": 3713.14884,
-          "close": 3713.66995
-        },
-        {
-          "datetime": "2026-12-11T14:45:00+00:00",
-          "close_time": "2026-12-11T14:50:00+00:00",
-          "datetime_myt": "2026-12-11T22:45:00+08:00",
-          "open": 3714.5417,
-          "high": 3714.5417,
-          "low": 3708.61023,
-          "close": 3709.22137
-        },
-        {
-          "datetime": "2026-12-11T14:50:00+00:00",
-          "close_time": "2026-12-11T14:55:00+00:00",
-          "datetime_myt": "2026-12-11T22:50:00+08:00",
-          "open": 3710.3003,
-          "high": 3710.3003,
-          "low": 3694.97713,
-          "close": 3696.61571
-        },
-        {
-          "datetime": "2026-12-11T14:55:00+00:00",
-          "close_time": "2026-12-11T15:00:00+00:00",
-          "datetime_myt": "2026-12-11T22:55:00+08:00",
-          "open": 3699.09537,
-          "high": 3699.09537,
-          "low": 3690.81659,
-          "close": 3691.14204
-        },
-        {
-          "datetime": "2026-12-11T15:00:00+00:00",
-          "close_time": "2026-12-11T15:05:00+00:00",
-          "datetime_myt": "2026-12-11T23:00:00+08:00",
-          "open": 3691.6156,
-          "high": 3696.96722,
-          "low": 3685.6848,
-          "close": 3695.46481
-        },
-        {
-          "datetime": "2026-12-11T15:05:00+00:00",
-          "close_time": "2026-12-11T15:10:00+00:00",
-          "datetime_myt": "2026-12-11T23:05:00+08:00",
-          "open": 3691.88041,
-          "high": 3698.6352,
-          "low": 3688.13159,
-          "close": 3688.58147
-        },
-        {
-          "datetime": "2026-12-11T15:10:00+00:00",
-          "close_time": "2026-12-11T15:15:00+00:00",
-          "datetime_myt": "2026-12-11T23:10:00+08:00",
-          "open": 3689.2904,
-          "high": 3692.76219,
-          "low": 3689.2904,
-          "close": 3692.52897
-        },
-        {
-          "datetime": "2026-12-11T15:15:00+00:00",
-          "close_time": "2026-12-11T15:20:00+00:00",
-          "datetime_myt": "2026-12-11T23:15:00+08:00",
-          "open": 3692.05281,
-          "high": 3692.05281,
-          "low": 3684.86992,
-          "close": 3686.20105
-        },
-        {
-          "datetime": "2026-12-11T15:20:00+00:00",
-          "close_time": "2026-12-11T15:25:00+00:00",
-          "datetime_myt": "2026-12-11T23:20:00+08:00",
-          "open": 3685.86814,
-          "high": 3696.99434,
-          "low": 3685.06007,
-          "close": 3692.71343
-        },
-        {
-          "datetime": "2026-12-11T15:25:00+00:00",
-          "close_time": "2026-12-11T15:30:00+00:00",
-          "datetime_myt": "2026-12-11T23:25:00+08:00",
-          "open": 3693.61966,
-          "high": 3697.81459,
-          "low": 3692.48948,
-          "close": 3693.6171
-        },
-        {
-          "datetime": "2026-12-11T15:30:00+00:00",
-          "close_time": "2026-12-11T15:35:00+00:00",
-          "datetime_myt": "2026-12-11T23:30:00+08:00",
-          "open": 3694.76137,
-          "high": 3706.44922,
-          "low": 3694.76137,
-          "close": 3706.22061
-        },
-        {
-          "datetime": "2026-12-11T15:35:00+00:00",
-          "close_time": "2026-12-11T15:40:00+00:00",
-          "datetime_myt": "2026-12-11T23:35:00+08:00",
-          "open": 3705.75596,
-          "high": 3705.75596,
-          "low": 3698.77656,
-          "close": 3699.13968
-        },
-        {
-          "datetime": "2026-12-11T15:40:00+00:00",
-          "close_time": "2026-12-11T15:45:00+00:00",
-          "datetime_myt": "2026-12-11T23:40:00+08:00",
-          "open": 3699.65919,
-          "high": 3702.69961,
-          "low": 3695.90125,
-          "close": 3696.39138
-        },
-        {
-          "datetime": "2026-12-11T15:45:00+00:00",
-          "close_time": "2026-12-11T15:50:00+00:00",
-          "datetime_myt": "2026-12-11T23:45:00+08:00",
-          "open": 3697.36019,
-          "high": 3699.04565,
-          "low": 3693.03494,
-          "close": 3694.61863
-        },
-        {
-          "datetime": "2026-12-11T15:50:00+00:00",
-          "close_time": "2026-12-11T15:55:00+00:00",
-          "datetime_myt": "2026-12-11T23:50:00+08:00",
-          "open": 3694.46276,
-          "high": 3696.99257,
-          "low": 3693.03494,
-          "close": 3696.49532
-        },
-        {
-          "datetime": "2026-12-11T15:55:00+00:00",
-          "close_time": "2026-12-11T16:00:00+00:00",
-          "datetime_myt": "2026-12-11T23:55:00+08:00",
-          "open": 3695.83576,
-          "high": 3700.97961,
-          "low": 3693.51756,
-          "close": 3694.20065
-        },
-        {
-          "datetime": "2026-12-11T16:00:00+00:00",
-          "close_time": "2026-12-11T16:05:00+00:00",
-          "datetime_myt": "2026-12-12T00:00:00+08:00",
-          "open": 3695.52482,
-          "high": 3695.52482,
-          "low": 3692.48948,
-          "close": 3693.89153
-        },
-        {
-          "datetime": "2026-12-11T16:05:00+00:00",
-          "close_time": "2026-12-11T16:10:00+00:00",
-          "datetime_myt": "2026-12-12T00:05:00+08:00",
-          "open": 3693.62081,
-          "high": 3699.44404,
-          "low": 3692.89856,
-          "close": 3698.7288
-        },
-        {
-          "datetime": "2026-12-11T16:10:00+00:00",
-          "close_time": "2026-12-11T16:15:00+00:00",
-          "datetime_myt": "2026-12-12T00:10:00+08:00",
-          "open": 3697.24669,
-          "high": 3705.17674,
-          "low": 3697.24669,
-          "close": 3704.81163
-        },
-        {
-          "datetime": "2026-12-11T16:15:00+00:00",
-          "close_time": "2026-12-11T16:20:00+00:00",
-          "datetime_myt": "2026-12-12T00:15:00+08:00",
-          "open": 3703.96271,
-          "high": 3709.44868,
-          "low": 3703.96271,
-          "close": 3709.33515
-        },
-        {
-          "datetime": "2026-12-11T16:20:00+00:00",
-          "close_time": "2026-12-11T16:25:00+00:00",
-          "datetime_myt": "2026-12-12T00:20:00+08:00",
-          "open": 3709.19203,
-          "high": 3717.21237,
-          "low": 3706.60457,
-          "close": 3716.28961
-        },
-        {
-          "datetime": "2026-12-11T16:25:00+00:00",
-          "close_time": "2026-12-11T16:30:00+00:00",
-          "datetime_myt": "2026-12-12T00:25:00+08:00",
-          "open": 3714.62811,
-          "high": 3720.57486,
-          "low": 3714.62811,
-          "close": 3716.13234
-        },
-        {
-          "datetime": "2026-12-11T16:30:00+00:00",
-          "close_time": "2026-12-11T16:35:00+00:00",
-          "datetime_myt": "2026-12-12T00:30:00+08:00",
-          "open": 3717.82297,
-          "high": 3717.82297,
-          "low": 3710.98824,
-          "close": 3714.5449
-        },
-        {
-          "datetime": "2026-12-11T16:35:00+00:00",
-          "close_time": "2026-12-11T16:40:00+00:00",
-          "datetime_myt": "2026-12-12T00:35:00+08:00",
-          "open": 3714.54384,
-          "high": 3714.54384,
-          "low": 3710.40499,
-          "close": 3712.44552
-        },
-        {
-          "datetime": "2026-12-11T16:40:00+00:00",
-          "close_time": "2026-12-11T16:45:00+00:00",
-          "datetime_myt": "2026-12-12T00:40:00+08:00",
-          "open": 3712.33438,
-          "high": 3715.1592,
-          "low": 3710.85053,
-          "close": 3711.06624
-        },
-        {
-          "datetime": "2026-12-11T16:45:00+00:00",
-          "close_time": "2026-12-11T16:50:00+00:00",
-          "datetime_myt": "2026-12-12T00:45:00+08:00",
-          "open": 3711.4351,
-          "high": 3711.67694,
-          "low": 3709.03948,
-          "close": 3709.40062
-        },
-        {
-          "datetime": "2026-12-11T16:50:00+00:00",
-          "close_time": "2026-12-11T16:55:00+00:00",
-          "datetime_myt": "2026-12-12T00:50:00+08:00",
-          "open": 3710.00192,
-          "high": 3711.33008,
-          "low": 3708.04754,
-          "close": 3708.63328
-        },
-        {
-          "datetime": "2026-12-11T16:55:00+00:00",
-          "close_time": "2026-12-11T17:00:00+00:00",
-          "datetime_myt": "2026-12-12T00:55:00+08:00",
-          "open": 3709.60317,
-          "high": 3720.9739,
-          "low": 3709.60317,
-          "close": 3720.05928
-        },
-        {
-          "datetime": "2026-12-11T17:00:00+00:00",
-          "close_time": "2026-12-11T17:05:00+00:00",
-          "datetime_myt": "2026-12-12T01:00:00+08:00",
-          "open": 3717.83184,
-          "high": 3722.03819,
-          "low": 3715.95258,
-          "close": 3716.25496
-        },
-        {
-          "datetime": "2026-12-11T17:05:00+00:00",
-          "close_time": "2026-12-11T17:10:00+00:00",
-          "datetime_myt": "2026-12-12T01:05:00+08:00",
-          "open": 3716.77063,
-          "high": 3718.9929,
-          "low": 3715.2623,
-          "close": 3716.88836
-        },
-        {
-          "datetime": "2026-12-11T17:10:00+00:00",
-          "close_time": "2026-12-11T17:15:00+00:00",
-          "datetime_myt": "2026-12-12T01:10:00+08:00",
-          "open": 3716.9419,
-          "high": 3721.34564,
-          "low": 3714.25035,
-          "close": 3718.22681
-        },
-        {
-          "datetime": "2026-12-11T17:15:00+00:00",
-          "close_time": "2026-12-11T17:20:00+00:00",
-          "datetime_myt": "2026-12-12T01:15:00+08:00",
-          "open": 3719.49561,
-          "high": 3719.49561,
-          "low": 3713.0551,
-          "close": 3714.02107
-        },
-        {
-          "datetime": "2026-12-11T17:20:00+00:00",
-          "close_time": "2026-12-11T17:25:00+00:00",
-          "datetime_myt": "2026-12-12T01:20:00+08:00",
-          "open": 3714.36707,
-          "high": 3714.36707,
-          "low": 3712.64154,
-          "close": 3713.99799
-        },
-        {
-          "datetime": "2026-12-11T17:25:00+00:00",
-          "close_time": "2026-12-11T17:30:00+00:00",
-          "datetime_myt": "2026-12-12T01:25:00+08:00",
-          "open": 3713.58875,
-          "high": 3714.29633,
-          "low": 3712.64154,
-          "close": 3714.09892
-        },
-        {
-          "datetime": "2026-12-11T17:30:00+00:00",
-          "close_time": "2026-12-11T17:35:00+00:00",
-          "datetime_myt": "2026-12-12T01:30:00+08:00",
-          "open": 3713.97467,
-          "high": 3714.10666,
-          "low": 3713.30945,
-          "close": 3713.62281
-        },
-        {
-          "datetime": "2026-12-11T17:35:00+00:00",
-          "close_time": "2026-12-11T17:40:00+00:00",
-          "datetime_myt": "2026-12-12T01:35:00+08:00",
-          "open": 3713.7123,
-          "high": 3713.7123,
-          "low": 3711.03787,
-          "close": 3711.67208
-        },
-        {
-          "datetime": "2026-12-11T17:40:00+00:00",
-          "close_time": "2026-12-11T17:45:00+00:00",
-          "datetime_myt": "2026-12-12T01:40:00+08:00",
-          "open": 3712.49926,
-          "high": 3713.47217,
-          "low": 3709.00809,
-          "close": 3712.81986
-        },
-        {
-          "datetime": "2026-12-11T17:45:00+00:00",
-          "close_time": "2026-12-11T17:50:00+00:00",
-          "datetime_myt": "2026-12-12T01:45:00+08:00",
-          "open": 3711.89452,
-          "high": 3717.88675,
-          "low": 3711.89452,
-          "close": 3715.67688
-        },
-        {
-          "datetime": "2026-12-11T17:50:00+00:00",
-          "close_time": "2026-12-11T17:55:00+00:00",
-          "datetime_myt": "2026-12-12T01:50:00+08:00",
-          "open": 3715.78676,
-          "high": 3718.7163,
-          "low": 3715.2623,
-          "close": 3718.41777
-        },
-        {
-          "datetime": "2026-12-11T17:55:00+00:00",
-          "close_time": "2026-12-11T18:00:00+00:00",
-          "datetime_myt": "2026-12-12T01:55:00+08:00",
-          "open": 3717.67733,
-          "high": 3721.34564,
-          "low": 3715.88876,
-          "close": 3719.21547
-        },
-        {
-          "datetime": "2026-12-11T18:00:00+00:00",
-          "close_time": "2026-12-11T18:05:00+00:00",
-          "datetime_myt": "2026-12-12T02:00:00+08:00",
-          "open": 3719.65735,
-          "high": 3726.47662,
-          "low": 3718.57802,
-          "close": 3726.08743
-        },
-        {
-          "datetime": "2026-12-11T18:05:00+00:00",
-          "close_time": "2026-12-11T18:10:00+00:00",
-          "datetime_myt": "2026-12-12T02:05:00+08:00",
-          "open": 3725.36777,
-          "high": 3725.50481,
-          "low": 3722.86959,
-          "close": 3724.31955
-        },
-        {
-          "datetime": "2026-12-11T18:10:00+00:00",
-          "close_time": "2026-12-11T18:15:00+00:00",
-          "datetime_myt": "2026-12-12T02:10:00+08:00",
-          "open": 3723.74371,
-          "high": 3725.50481,
-          "low": 3723.04302,
-          "close": 3723.23352
-        },
-        {
-          "datetime": "2026-12-11T18:15:00+00:00",
-          "close_time": "2026-12-11T18:20:00+00:00",
-          "datetime_myt": "2026-12-12T02:15:00+08:00",
-          "open": 3723.49808,
-          "high": 3724.12351,
-          "low": 3720.49026,
-          "close": 3723.95631
-        },
-        {
-          "datetime": "2026-12-11T18:20:00+00:00",
-          "close_time": "2026-12-11T18:25:00+00:00",
-          "datetime_myt": "2026-12-12T02:20:00+08:00",
-          "open": 3723.64622,
-          "high": 3723.64622,
-          "low": 3720.3765,
-          "close": 3720.5094
-        },
-        {
-          "datetime": "2026-12-11T18:25:00+00:00",
-          "close_time": "2026-12-11T18:30:00+00:00",
-          "datetime_myt": "2026-12-12T02:25:00+08:00",
-          "open": 3720.6225,
-          "high": 3722.731,
-          "low": 3720.6225,
-          "close": 3721.78406
-        },
-        {
-          "datetime": "2026-12-11T18:30:00+00:00",
-          "close_time": "2026-12-11T18:35:00+00:00",
-          "datetime_myt": "2026-12-12T02:30:00+08:00",
-          "open": 3721.81456,
-          "high": 3724.25608,
-          "low": 3721.62263,
-          "close": 3722.35988
-        },
-        {
-          "datetime": "2026-12-11T18:35:00+00:00",
-          "close_time": "2026-12-11T18:40:00+00:00",
-          "datetime_myt": "2026-12-12T02:35:00+08:00",
-          "open": 3722.83928,
-          "high": 3726.75437,
-          "low": 3722.83928,
-          "close": 3725.38932
-        },
-        {
-          "datetime": "2026-12-11T18:40:00+00:00",
-          "close_time": "2026-12-11T18:45:00+00:00",
-          "datetime_myt": "2026-12-12T02:40:00+08:00",
-          "open": 3725.59334,
-          "high": 3725.99404,
-          "low": 3724.11738,
-          "close": 3725.63926
-        },
-        {
-          "datetime": "2026-12-11T18:45:00+00:00",
-          "close_time": "2026-12-11T18:50:00+00:00",
-          "datetime_myt": "2026-12-12T02:45:00+08:00",
-          "open": 3725.16723,
-          "high": 3726.65309,
-          "low": 3722.31528,
-          "close": 3723.63518
-        },
-        {
-          "datetime": "2026-12-11T18:50:00+00:00",
-          "close_time": "2026-12-11T18:55:00+00:00",
-          "datetime_myt": "2026-12-12T02:50:00+08:00",
-          "open": 3722.85463,
-          "high": 3724.67789,
-          "low": 3722.85463,
-          "close": 3723.74274
-        },
-        {
-          "datetime": "2026-12-11T18:55:00+00:00",
-          "close_time": "2026-12-11T19:00:00+00:00",
-          "datetime_myt": "2026-12-12T02:55:00+08:00",
-          "open": 3723.7008,
-          "high": 3726.44433,
-          "low": 3723.5627,
-          "close": 3726.06254
-        },
-        {
-          "datetime": "2026-12-11T19:00:00+00:00",
-          "close_time": "2026-12-11T19:05:00+00:00",
-          "datetime_myt": "2026-12-12T03:00:00+08:00",
-          "open": 3725.15025,
-          "high": 3727.31,
-          "low": 3725.15025,
-          "close": 3727.23502
-        },
-        {
-          "datetime": "2026-12-11T19:05:00+00:00",
-          "close_time": "2026-12-11T19:10:00+00:00",
-          "datetime_myt": "2026-12-12T03:05:00+08:00",
-          "open": 3727.07331,
-          "high": 3727.07331,
-          "low": 3724.11738,
-          "close": 3725.73091
-        },
-        {
-          "datetime": "2026-12-11T19:10:00+00:00",
-          "close_time": "2026-12-11T19:15:00+00:00",
-          "datetime_myt": "2026-12-12T03:10:00+08:00",
-          "open": 3725.60608,
-          "high": 3725.6436,
-          "low": 3722.86959,
-          "close": 3724.12888
-        },
-        {
-          "datetime": "2026-12-11T19:15:00+00:00",
-          "close_time": "2026-12-11T19:20:00+00:00",
-          "datetime_myt": "2026-12-12T03:15:00+08:00",
-          "open": 3723.74575,
-          "high": 3723.74575,
-          "low": 3720.51492,
-          "close": 3720.59847
-        },
-        {
-          "datetime": "2026-12-11T19:20:00+00:00",
-          "close_time": "2026-12-11T19:25:00+00:00",
-          "datetime_myt": "2026-12-12T03:20:00+08:00",
-          "open": 3720.61739,
-          "high": 3721.8405,
-          "low": 3716.91864,
-          "close": 3717.26913
-        },
-        {
-          "datetime": "2026-12-11T19:25:00+00:00",
-          "close_time": "2026-12-11T19:30:00+00:00",
-          "datetime_myt": "2026-12-12T03:25:00+08:00",
-          "open": 3718.0015,
-          "high": 3722.33739,
-          "low": 3716.01511,
-          "close": 3721.87497
-        },
-        {
-          "datetime": "2026-12-11T19:30:00+00:00",
-          "close_time": "2026-12-11T19:35:00+00:00",
-          "datetime_myt": "2026-12-12T03:30:00+08:00",
-          "open": 3721.10339,
-          "high": 3722.731,
-          "low": 3720.76131,
-          "close": 3721.70423
-        },
-        {
-          "datetime": "2026-12-11T19:35:00+00:00",
-          "close_time": "2026-12-11T19:40:00+00:00",
-          "datetime_myt": "2026-12-12T03:35:00+08:00",
-          "open": 3721.43344,
-          "high": 3722.8487,
-          "low": 3718.38696,
-          "close": 3718.57533
-        },
-        {
-          "datetime": "2026-12-11T19:40:00+00:00",
-          "close_time": "2026-12-11T19:45:00+00:00",
-          "datetime_myt": "2026-12-12T03:40:00+08:00",
-          "open": 3718.81713,
-          "high": 3718.83007,
-          "low": 3717.05758,
-          "close": 3717.32341
-        },
-        {
-          "datetime": "2026-12-11T19:45:00+00:00",
-          "close_time": "2026-12-11T19:50:00+00:00",
-          "datetime_myt": "2026-12-12T03:45:00+08:00",
-          "open": 3717.22384,
-          "high": 3720.68548,
-          "low": 3716.22877,
-          "close": 3719.00011
-        },
-        {
-          "datetime": "2026-12-11T19:50:00+00:00",
-          "close_time": "2026-12-11T19:55:00+00:00",
-          "datetime_myt": "2026-12-12T03:50:00+08:00",
-          "open": 3719.34626,
-          "high": 3722.21076,
-          "low": 3718.9929,
-          "close": 3719.18939
-        },
-        {
-          "datetime": "2026-12-11T19:55:00+00:00",
-          "close_time": "2026-12-11T20:00:00+00:00",
-          "datetime_myt": "2026-12-12T03:55:00+08:00",
-          "open": 3719.36792,
-          "high": 3721.06869,
-          "low": 3719.36792,
-          "close": 3721.04749
-        },
-        {
-          "datetime": "2026-12-11T20:00:00+00:00",
-          "close_time": "2026-12-11T20:05:00+00:00",
-          "datetime_myt": "2026-12-12T04:00:00+08:00",
-          "open": 3720.90045,
-          "high": 3721.89966,
-          "low": 3719.26954,
-          "close": 3721.69355
-        },
-        {
-          "datetime": "2026-12-11T20:05:00+00:00",
-          "close_time": "2026-12-11T20:10:00+00:00",
-          "datetime_myt": "2026-12-12T04:05:00+08:00",
-          "open": 3721.08452,
-          "high": 3721.08452,
-          "low": 3717.53548,
-          "close": 3718.80383
-        },
-        {
-          "datetime": "2026-12-11T20:10:00+00:00",
-          "close_time": "2026-12-11T20:15:00+00:00",
-          "datetime_myt": "2026-12-12T04:10:00+08:00",
-          "open": 3718.61367,
-          "high": 3720.51306,
-          "low": 3718.61367,
-          "close": 3720.23994
-        },
-        {
-          "datetime": "2026-12-11T20:15:00+00:00",
-          "close_time": "2026-12-11T20:20:00+00:00",
-          "datetime_myt": "2026-12-12T04:15:00+08:00",
-          "open": 3719.77935,
-          "high": 3720.51492,
-          "low": 3718.43974,
-          "close": 3720.43716
-        },
-        {
-          "datetime": "2026-12-11T20:20:00+00:00",
-          "close_time": "2026-12-11T20:25:00+00:00",
-          "datetime_myt": "2026-12-12T04:20:00+08:00",
-          "open": 3720.2673,
-          "high": 3722.03819,
-          "low": 3718.7163,
-          "close": 3721.82637
-        },
-        {
-          "datetime": "2026-12-11T20:25:00+00:00",
-          "close_time": "2026-12-11T20:30:00+00:00",
-          "datetime_myt": "2026-12-12T04:25:00+08:00",
-          "open": 3721.39663,
-          "high": 3722.25848,
-          "low": 3717.88675,
-          "close": 3718.361
-        },
-        {
-          "datetime": "2026-12-11T20:30:00+00:00",
-          "close_time": "2026-12-11T20:35:00+00:00",
-          "datetime_myt": "2026-12-12T04:30:00+08:00",
-          "open": 3718.37451,
-          "high": 3724.39479,
-          "low": 3718.37451,
-          "close": 3724.24055
-        },
-        {
-          "datetime": "2026-12-11T20:35:00+00:00",
-          "close_time": "2026-12-11T20:40:00+00:00",
-          "datetime_myt": "2026-12-12T04:35:00+08:00",
-          "open": 3723.73365,
-          "high": 3723.82628,
-          "low": 3720.44015,
-          "close": 3722.26522
-        },
-        {
-          "datetime": "2026-12-11T20:40:00+00:00",
-          "close_time": "2026-12-11T20:45:00+00:00",
-          "datetime_myt": "2026-12-12T04:40:00+08:00",
-          "open": 3722.03412,
-          "high": 3722.03412,
-          "low": 3720.65335,
-          "close": 3720.78293
-        },
-        {
-          "datetime": "2026-12-11T20:45:00+00:00",
-          "close_time": "2026-12-11T20:50:00+00:00",
-          "datetime_myt": "2026-12-12T04:45:00+08:00",
-          "open": 3720.9876,
-          "high": 3721.85187,
-          "low": 3720.47468,
-          "close": 3721.24733
-        },
-        {
-          "datetime": "2026-12-11T20:50:00+00:00",
-          "close_time": "2026-12-11T20:55:00+00:00",
-          "datetime_myt": "2026-12-12T04:50:00+08:00",
-          "open": 3721.48127,
-          "high": 3722.61467,
-          "low": 3718.9929,
-          "close": 3720.44134
-        },
-        {
-          "datetime": "2026-12-11T20:55:00+00:00",
-          "close_time": "2026-12-11T21:00:00+00:00",
-          "datetime_myt": "2026-12-12T04:55:00+08:00",
-          "open": 3720.12451,
-          "high": 3722.19101,
-          "low": 3717.96322,
-          "close": 3721.92831
-        },
-        {
-          "datetime": "2026-12-11T21:00:00+00:00",
-          "close_time": "2026-12-11T21:05:00+00:00",
-          "datetime_myt": "2026-12-12T05:00:00+08:00",
-          "open": 3721.48162,
-          "high": 3722.31528,
-          "low": 3719.9798,
-          "close": 3721.53843
-        },
-        {
-          "datetime": "2026-12-11T21:05:00+00:00",
-          "close_time": "2026-12-11T21:10:00+00:00",
-          "datetime_myt": "2026-12-12T05:05:00+08:00",
-          "open": 3721.59659,
-          "high": 3723.26597,
-          "low": 3721.46532,
-          "close": 3721.92704
-        },
-        {
-          "datetime": "2026-12-11T21:10:00+00:00",
-          "close_time": "2026-12-11T21:15:00+00:00",
-          "datetime_myt": "2026-12-12T05:10:00+08:00",
-          "open": 3722.34875,
-          "high": 3726.32457,
-          "low": 3722.34875,
-          "close": 3726.19255
-        },
-        {
-          "datetime": "2026-12-11T21:15:00+00:00",
-          "close_time": "2026-12-11T21:20:00+00:00",
-          "datetime_myt": "2026-12-12T05:15:00+08:00",
-          "open": 3725.76685,
-          "high": 3726.61549,
-          "low": 3724.50099,
-          "close": 3726.21986
-        },
-        {
-          "datetime": "2026-12-11T21:20:00+00:00",
-          "close_time": "2026-12-11T21:25:00+00:00",
-          "datetime_myt": "2026-12-12T05:20:00+08:00",
-          "open": 3726.03,
-          "high": 3727.08712,
-          "low": 3725.22724,
-          "close": 3726.26314
-        },
-        {
-          "datetime": "2026-12-11T21:25:00+00:00",
-          "close_time": "2026-12-11T21:30:00+00:00",
-          "datetime_myt": "2026-12-12T05:25:00+08:00",
-          "open": 3726.00459,
-          "high": 3728.6998,
-          "low": 3726.00459,
-          "close": 3728.52366
-        },
-        {
-          "datetime": "2026-12-11T21:30:00+00:00",
-          "close_time": "2026-12-11T21:35:00+00:00",
-          "datetime_myt": "2026-12-12T05:30:00+08:00",
-          "open": 3728.09293,
-          "high": 3728.09293,
-          "low": 3725.78241,
-          "close": 3727.45497
-        },
-        {
-          "datetime": "2026-12-11T21:35:00+00:00",
-          "close_time": "2026-12-11T21:40:00+00:00",
-          "datetime_myt": "2026-12-12T05:35:00+08:00",
-          "open": 3727.0037,
-          "high": 3730.20638,
-          "low": 3727.0037,
-          "close": 3729.75641
-        },
-        {
-          "datetime": "2026-12-11T21:40:00+00:00",
-          "close_time": "2026-12-11T21:45:00+00:00",
-          "datetime_myt": "2026-12-12T05:40:00+08:00",
-          "open": 3729.64713,
-          "high": 3729.64713,
-          "low": 3728.07317,
-          "close": 3729.39277
-        },
-        {
-          "datetime": "2026-12-11T21:45:00+00:00",
-          "close_time": "2026-12-11T21:50:00+00:00",
-          "datetime_myt": "2026-12-12T05:45:00+08:00",
-          "open": 3728.99122,
-          "high": 3730.74529,
-          "low": 3727.72683,
-          "close": 3730.24239
-        },
-        {
-          "datetime": "2026-12-11T21:50:00+00:00",
-          "close_time": "2026-12-11T21:55:00+00:00",
-          "datetime_myt": "2026-12-12T05:50:00+08:00",
-          "open": 3728.97502,
-          "high": 3731.34328,
-          "low": 3728.97502,
-          "close": 3730.33165
-        },
-        {
-          "datetime": "2026-12-11T21:55:00+00:00",
-          "close_time": "2026-12-11T22:00:00+00:00",
-          "datetime_myt": "2026-12-12T05:55:00+08:00",
-          "open": 3730.2084,
-          "high": 3730.22978,
-          "low": 3729.11695,
-          "close": 3729.23731
-        }
-      ],
-      "count": 100,
-      "age_minutes": 1943.78,
-      "rejected_closed_market": 389,
+      "status": "No valid candles",
       "fresh": false,
-      "timezone": "UTC"
+      "values": [],
+      "count": 0,
+      "rejected_closed_market": 500
     }
   },
   "news": {
     "status": "已检索，非独立验证",
     "items": [
       {
-        "title": "FEDS Note: Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
-        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
-        "source": "www.federalreserve.gov",
-        "publisher": "federalreserve.gov",
-        "publishedAt": "2026-12-11T18:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "美国经济数据",
-          "原油供应"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：美国经济数据、原油供应。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
-        "source": "www.federalreserve.gov",
-        "publisher": "federalreserve.gov",
-        "publishedAt": "2026-12-11T16:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Default risk: Private credit's $107 billion refinancing test looms as interest rates climb",
-        "url": "https://www.cnbc.com/2026/12/11/private-credit-refinancing-2027.html",
+        "title": "Trump's approval rating on inflation just hit a new all-time low, CNBC survey shows",
+        "url": "https://www.cnbc.com/2026/12/12/trump-inflation-approval-cnbc-survey.html",
         "source": "www.cnbc.com",
         "publisher": "cnbc.com",
-        "publishedAt": "2026-12-11T12:03:29+00:00",
+        "publishedAt": "2026-12-12T13:01:01+00:00",
+        "category": "background",
+        "new_candidate": false,
+        "status": "单来源待核实",
+        "topics": [
+          "美国经济数据"
+        ],
+        "relevance": 70,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
+        "impact": "未确认/混合",
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
+      },
+      {
+        "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
+        "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+        "source": "www.cnbc.com",
+        "publisher": "cnbc.com",
+        "publishedAt": "2026-12-12T18:00:01+00:00",
         "category": "background",
         "new_candidate": false,
         "status": "单来源待核实",
         "topics": [
           "利率政策"
         ],
-        "relevance": 75,
-        "impact_level": "中",
+        "relevance": 60,
+        "impact_level": "低",
         "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
       },
       {
-        "title": "Asia’s stock markets plunge as AI, interest rate fears rattle investors",
-        "url": "https://www.aljazeera.com/economy/2026/12/11/asias-stock-markets-plunge-as-ai-interest-rate-fears-rattle-investors",
+        "title": "‘It is not getting better’: Poverty rises again in Milei’s Argentina",
+        "url": "https://www.aljazeera.com/economy/2026/12/12/it-is-not-getting-better-poverty-rises-again-in-mileis-argentina",
         "source": "www.aljazeera.com",
         "publisher": "aljazeera.com",
-        "publishedAt": "2026-12-11T07:59:56+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
-        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
-        "source": "www.federalreserve.gov",
-        "publisher": "federalreserve.gov",
-        "publishedAt": "2026-12-11T18:00:00+00:00",
+        "publishedAt": "2026-12-12T20:51:05+00:00",
         "category": "background",
         "new_candidate": false,
         "status": "单来源待核实",
         "topics": [
           "美国经济数据"
         ],
-        "relevance": 70,
-        "impact_level": "中",
+        "relevance": 55,
+        "impact_level": "低",
         "summary_zh": "报道涉及：美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Chicago Fed President Goolsbee worries that inflation is 'getting worse'",
-        "url": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-11T16:23:44+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "美国经济数据"
-        ],
-        "relevance": 70,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "IEA cuts 2027 oil supply outlook as tanker attacks threaten recovery",
-        "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-11T09:06:34+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "原油供应"
-        ],
-        "relevance": 65,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：原油供应。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
       }
     ],
     "diagnostics": {
-      "api_total": 18,
-      "received": 18,
+      "api_total": 6,
+      "received": 6,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 11,
+      "rejected_relevance": 3,
       "fresh": 0,
       "delayed": 0,
-      "background": 7
+      "background": 3
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-13T14:13:29.403172+08:00"
+  "previous_update": "2026-12-13T14:23:46.632132+08:00"
 }
