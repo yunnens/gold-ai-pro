@@ -153,8 +153,36 @@ def technical(a,b,m,t=None):
   r['reason']='等待宏观、时段或技术条件'
   if side and checks['纽约时段'] and (checks['接近观察区域'] or checks['M15确认']):r['signal']='PREPARE '+side
  r['readiness']=round(100*sum(checks.values())/len(checks));return r
+# Calendar and consensus supplied by a licensed Trading Economics account.
+def economic_calendar():
+ key=os.getenv('TE_API_KEY',''); t=now(); out={'status':'未配置经济日历 API','events':[],'checked_at':t.isoformat(),'blocked':True}
+ if not key:return out
+ try:
+  start=(t-timedelta(days=2)).date(); end=(t+timedelta(days=14)).date()
+  url='https://api.tradingeconomics.com/calendar/country/united%20states/'+str(start)+'/'+str(end)+'?'+urllib.parse.urlencode({'c':key,'importance':3,'f':'json'})
+  with urllib.request.urlopen(url,timeout=20) as response:rows=json.load(response)
+  if not isinstance(rows,list):raise ValueError('calendar response')
+  seen=set()
+  for x in rows:
+   name=str(x.get('Event','')); low=name.lower()
+   if not any(k in low for k in ('ppi','producer price','non farm','nonfarm','unemployment rate','gdp growth','fed interest rate','fomc','fed press conference','inflation rate','pce price','core cpi','cpi')):continue
+   when=dt(x['Date']); ident=str(x.get('CalendarId') or name+when.isoformat())
+   if ident in seen:continue
+   seen.add(ident)
+   def number(v):
+    try:
+     z=str(v).strip().replace(',',''); mult=1000 if z.endswith('K') else 1000000 if z.endswith('M') else 1
+     n=float(z.rstrip('%KM')); return n*mult if math.isfinite(n) else None
+    except (ValueError,TypeError):return None
+   actual=number(x.get('Actual')); forecast=number(x.get('Forecast')); previous=number(x.get('Previous')); surprise=None; score=None
+   if when<=t and actual is not None and forecast is not None and 'press conference' not in low and 'minutes' not in low:
+    surprise=round(actual-forecast,6); score=(1 if surprise>0 else -1 if surprise<0 else 0)*(1 if 'unemployment' in low else -1)
+   out['events'].append({'name':name,'time':when.isoformat(),'myt':when.astimezone(MYT).isoformat(),'actual':x.get('Actual'),'forecast':x.get('Forecast'),'previous':x.get('Previous'),'surprise':surprise,'score':score,'source':'Trading Economics','official_source':str(x.get('Source',''))})
+  out['events'].sort(key=lambda x:x['time']); out['status']='已获取第三方日历，非独立核实'; out['blocked']=not out['events'] or any(-30<= (dt(x['time'])-t).total_seconds()/60 <=30 for x in out['events']); return out
+ except Exception as e:out['status']='日历获取失败：'+type(e).__name__;return out
+
 def main():
- macro={k:fred(v) for k,v in {'Brent':'DCOILBRENTEU','WTI':'DCOILWTICO','USD_Index':'DTWEXBGS','Real_Yield_10Y':'DFII10','Inflation_10Y':'T10YIE','Fed_Rate':'DFF','CPI':'CPIAUCSL','Core_PCE':'PCEPILFE'}.items()}; a=candles('15min',15);b=candles('5min',5);m=macro_analysis(macro);g={};
+ macro={k:fred(v) for k,v in {'Brent':'DCOILBRENTEU','WTI':'DCOILWTICO','USD_Index':'DTWEXBGS','Real_Yield_10Y':'DFII10','Inflation_10Y':'T10YIE','Fed_Rate':'DFF','CPI':'CPIAUCSL','Core_PCE':'PCEPILFE','PPI':'WPSFD4','Core_PPI':'WPSFD49104','NFP':'PAYEMS','Unemployment':'UNRATE','GDP':'A191RL1Q225SBEA','FOMC_Target_Upper':'DFEDTARU','FOMC_Target_Lower':'DFEDTARL'}.items()}; a=candles('15min',15);b=candles('5min',5);m=macro_analysis(macro);g={};
  if a.get('values'):
   c=a['values'][-1];g={'price':c['close'],'datetime':c['datetime'],'close_time':c['close_time'],'source':'Twelve Data','fresh':a['fresh'],'price_type':'Closed M15 candle'}
  path=Path('data/state.json');old={}
@@ -163,7 +191,7 @@ def main():
  # Never reuse a pre-upgrade weekend quote as a valid cache.
  cached=old.get('gold',{})
  try:
-  valid_cache=old.get('version') in ('2.2','2.3','2.4') and math.isfinite(float(cached['price'])) and float(cached['price'])>0 and market_open(dt(cached['datetime'])) and market_open(dt(cached['close_time'])-timedelta(seconds=1)) and dt(cached['close_time'])<=now() and (dt(cached['close_time'])-dt(cached['datetime'])).total_seconds()==900
+  valid_cache=old.get('version') in ('2.2','2.3','2.4','2.5') and math.isfinite(float(cached['price'])) and float(cached['price'])>0 and market_open(dt(cached['datetime'])) and market_open(dt(cached['close_time'])-timedelta(seconds=1)) and dt(cached['close_time'])<=now() and (dt(cached['close_time'])-dt(cached['datetime'])).total_seconds()==900
   if valid_cache and (not g or dt(cached['close_time'])>dt(g['close_time'])):g=dict(cached,fresh=False,price_type='Cached historical M15 close')
  except (KeyError,ValueError,TypeError):pass
  if g and not g.get('fresh'):g['price_type']='Historical M15 close'
@@ -177,5 +205,8 @@ def main():
     if direction and t.isoformat()>history.get(key,{}).get('time',''):
      prior=history.get(key,{}).get('direction');history[key]={'time':t.isoformat(),'direction':direction}
      if prior!=direction:events.append({'level':l,'direction':direction,'time':t.isoformat()})
- state={'version':'2.4','updated_myt':now().astimezone(MYT).isoformat(),'gold':g,'macro':macro,'macro_analysis':m,'technical':technical(a,b,m),'candles':{'M15':a,'M5':b},'news':news(old.get('news',{}).get('history',{})),'level_history':history,'level_events':events,'previous_update':old.get('updated_myt')};path.parent.mkdir(exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2));print('GOLD AI PRO V2.4',state['technical']['signal'])
+ calendar=economic_calendar(); tech=technical(a,b,m)
+ if calendar['blocked']:
+  tech.update(signal='WAIT',readiness=0,entry_zone=None,SL=None,TP=None,reason='经济日历缺失或高影响新闻保护');tech.get('checks',{}).update({'新闻保护':False})
+ state={'economic_calendar':calendar,'version':'2.5','updated_myt':now().astimezone(MYT).isoformat(),'gold':g,'macro':macro,'macro_analysis':m,'technical':tech,'candles':{'M15':a,'M5':b},'news':news(old.get('news',{}).get('history',{})),'level_history':history,'level_events':events,'previous_update':old.get('updated_myt')};path.parent.mkdir(exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2));print('GOLD AI PRO V2.5',state['technical']['signal'])
 if __name__=='__main__':main()
