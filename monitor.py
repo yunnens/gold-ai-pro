@@ -1,4 +1,4 @@
-import os,json,math,hashlib,urllib.error,urllib.request,urllib.parse
+import re,os,json,math,hashlib,urllib.error,urllib.request,urllib.parse
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from zoneinfo import ZoneInfo
@@ -47,16 +47,31 @@ def macro_analysis(m):
   except Exception:details.append({'indicator':k,'status':'数据不足或过期'})
  return {'direction':'数据不足' if valid<3 else '偏多' if score>=2 else '偏空' if score<=-2 else '中性或混合','score':score if valid==3 else None,'valid':valid,'total':3,'details':details}
 TRUSTED=['reuters.com','apnews.com','cnbc.com','federalreserve.gov','eia.gov','opec.org','bbc.com','ft.com','marketwatch.com','bloomberg.com','investing.com','kitco.com','wsj.com','finance.yahoo.com','gold.org','imf.org','worldbank.org','bls.gov','bea.gov','treasury.gov','spglobal.com','barrons.com','economist.com','theguardian.com','aljazeera.com','nytimes.com']
-def interpret(title):
- import re
- t=title.lower(); topics=[]; signals=[]; reasons=[]
- for pattern,label in [(r'gold|bullion','黄金'),(r'fed|federal reserve|interest rate','美联储与利率'),(r'inflation|cpi|pce','通胀'),(r'oil|opec|crude|brent','原油'),(r'dollar|usd','美元'),(r'yield|treasury','美债收益率'),(r'war|conflict|ceasefire','地缘风险')]:
-  if re.search(pattern,t):topics.append(label)
- for pattern,side,reason in [(r'(?:fed|federal reserve).{0,25}(?:cuts rates|cut interest rates)','利多','降息可能降低黄金持有机会成本'),(r'(?:fed|federal reserve).{0,25}(?:raises rates|hikes rates)','利空','加息可能提高黄金持有机会成本'),(r'(?:dollar|treasury yields?) (?:falls?|weakens?|drops?|slides?)','利多','美元或收益率下行可能支持黄金'),(r'(?:dollar|treasury yields?) (?:rises?|strengthens?|jumps?|climbs?)','利空','美元或收益率上行可能压制黄金')]:
-  if re.search(pattern,t):signals.append(side);reasons.append(reason)
- if re.search(r'\b(if|could|may|might|expects?|forecast|not|denies|whether)\b|\?',t):signals=[];reasons=[]
- impact=signals[0]+'（暂定）' if signals and len(set(signals))==1 else '未确认/混合'
- return {'summary_zh':'标题主题：'+('、'.join(topics) or '其他宏观新闻')+'。'+('；'.join(reasons) if reasons else '仅凭标题无法确定黄金影响。'),'impact':impact,'interpretation_type':'标题规则摘要，非全文翻译或独立核实'}
+TOPICS=[(r'\b(?:gold prices?|bullion|xau/usd|spot gold|gold futures|gold reserves)\b','黄金',85),(r'\b(?:federal reserve|fomc|fed rate|fed cuts? rates|fed raises? rates|fed hikes? rates|fed may cut rates|interest rates?|rate cuts?|rate hikes?)\b','利率政策',75),(r'\b(?:inflation|consumer price index|cpi|core pce|payrolls|nonfarm|jobs report)\b','美国经济数据',70),(r'\b(?:us dollar|u\.s\. dollar|dollar index|treasury yields?|real yields?)\b','美元与美债',75),(r'\b(?:crude oil|brent crude|opec|oil prices?|oil supply|oil exports?)\b','原油供应',65),(r'\b(?:ceasefire|military conflict|shipping disruption|strait of hormuz|sanctions|missile strikes?)\b','地缘风险',60),(r'\b(?:central bank gold|gold purchases|gold buying)\b','央行购金',85)]
+STOP=r'\b(?:football|soccer|fifa|world cup|sports personality|premier league|basketball|tennis|olympics|gold medal|golden globes|celebrity|box office)\b'
+def interpret(title,description=''):
+ t=title.lower(); body=(description or '').lower(); combined=t+' '+body
+ if re.search(STOP,t):return None
+ hits=[(label,score, bool(re.search(pattern,t))) for pattern,label,score in TOPICS if re.search(pattern,combined)]
+ if not hits:return None
+ score=min(100,max(v if h else v-15 for _,v,h in hits)+min(10,5*(len(hits)-1)))
+ if score<55:return None
+ rules=[(r'\b(?:fed|federal reserve) (?:cuts?|lowered|lowers) (?:interest )?rates\b','利多','美联储降息可能降低持有黄金的机会成本'),(r'\b(?:fed|federal reserve) (?:raises?|hikes?|raised) (?:interest )?rates\b','利空','美联储加息可能提高持有黄金的机会成本'),(r'\b(?:dollar|treasury yields?) (?:falls?|fell|weakens?|drops?|slides?)\b','利多','美元或收益率走弱可能支持黄金'),(r'\b(?:dollar|treasury yields?) (?:rises?|rose|strengthens?|jumps?|climbs?)\b','利空','美元或收益率走强可能压制黄金')]
+ matched=[(side,reason) for pattern,side,reason in rules if re.search(pattern,t)]
+ if re.search(r'\b(?:if|could|may|might|expects?|forecast|not|denies|whether|would|unlikely)\b|\?',t):matched=[]
+ impact=matched[0][0]+'（暂定）' if matched and len({x[0] for x in matched})==1 else '未确认/混合'
+ topics=[x[0] for x in hits]; reason='；'.join(x[1] for x in matched) if matched else '方向尚不明确，需核对实际事件及市场反应。'
+ return {'topics':topics,'relevance':score,'impact_level':'高' if score>=80 else '中' if score>=65 else '低','summary_zh':'报道涉及：'+'、'.join(topics)+'。'+reason,'impact':impact,'interpretation_type':'标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计'}
+def tokens(title):
+ return set(re.findall(r'[a-z0-9]+',title.lower()))-set('the a an of to in on for and as is at by with from after says said'.split())
+def corroborate(items):
+ for x in items:
+  a=tokens(x['title']); matches=[]
+  for y in items:
+   if x is y or x['publisher']==y['publisher'] or abs((dt(x['publishedAt'])-dt(y['publishedAt'])).total_seconds())>43200:continue
+   b=tokens(y['title']); overlap=len(a&b)/max(1,len(a|b))
+   if len(a&b)>=4 and overlap>=.55 and set(x['topics'])&set(y['topics']):matches.append(y['publisher'])
+  x['matching_sources']=sorted(set(matches));x['status']='跨来源相似报道（未独立核实）' if matches else '单来源待核实'
 def news(history=None):
  history=dict(history or {}); current=now(); cutoff=current-timedelta(days=7)
  history={k:v for k,v in history.items() if dt(v)>=cutoff}
@@ -66,8 +81,8 @@ def news(history=None):
   rows=[]; totals=[]; errors=[]; requests=0
   for domains in [TRUSTED[:12],TRUSTED[12:]]:
    for page in (1,2):
-    params={'q':'gold OR bullion OR "Federal Reserve" OR inflation OR oil OR OPEC OR "Treasury yields" OR dollar','domains':','.join(domains),'from':(current-timedelta(hours=48)).isoformat(),'sortBy':'publishedAt','language':'en','pageSize':100,'page':page}
-    req=urllib.request.Request('https://newsapi.org/v2/everything?'+urllib.parse.urlencode(params),headers={'X-Api-Key':NEWS,'User-Agent':'GoldMonitor/2.3'})
+    params={'q':'"gold prices" OR bullion OR "Federal Reserve" OR inflation OR "crude oil" OR OPEC OR "Treasury yields" OR "US dollar" OR "central bank gold"','domains':','.join(domains),'from':(current-timedelta(hours=48)).isoformat(),'sortBy':'publishedAt','language':'en','pageSize':100,'page':page}
+    req=urllib.request.Request('https://newsapi.org/v2/everything?'+urllib.parse.urlencode(params),headers={'X-Api-Key':NEWS,'User-Agent':'GoldMonitor/2.4'})
     requests+=1
     try:
      with urllib.request.urlopen(req,timeout=12) as response: data=json.load(response)
@@ -81,21 +96,25 @@ def news(history=None):
      except Exception:pass
      errors.append(str(e.code)+':'+str(code));break
     except Exception as e:errors.append(type(e).__name__);break
-  counts={'api_total':sum(totals),'received':len(rows),'requests':requests,'errors':'; '.join(errors),'rejected_source':0,'rejected_time':0,'invalid':0,'duplicate':0,'fresh':0,'delayed':0,'background':0}; seen=set()
+  counts={'api_total':sum(totals),'received':len(rows),'requests':requests,'errors':'; '.join(errors),'rejected_source':0,'rejected_time':0,'invalid':0,'duplicate':0,'rejected_relevance':0,'fresh':0,'delayed':0,'background':0}; seen=set()
   for x in rows:
    try:
     u=urllib.parse.urlsplit(x['url']); title=x['title'].strip(); host=u.hostname or ''; published=dt(x['publishedAt']); age=(current-published).total_seconds()/60
     if not title or u.scheme!='https':raise ValueError()
     if not 0<=age<=2880:counts['rejected_time']+=1;continue
     if not any(host==h or host.endswith('.'+h) for h in TRUSTED):counts['rejected_source']+=1;continue
-    key=hashlib.sha256((host+u.path).encode()).hexdigest(); titlekey=hashlib.sha256(' '.join(title.lower().split()).encode()).hexdigest()
-    if key in seen or titlekey in seen:counts['duplicate']+=1;continue
-    seen.update([key,titlekey]); category='fresh' if age<=60 else 'delayed' if age<=1440 else 'background';counts[category]+=1
+    analysis=interpret(title,x.get('description') or '')
+    if not analysis:counts['rejected_relevance']+=1;continue
+    publisher=next(h for h in TRUSTED if host==h or host.endswith('.'+h))
+    key=hashlib.sha256((publisher+u.path).encode()).hexdigest(); titlekey=hashlib.sha256(' '.join(title.lower().split()).encode()).hexdigest()
+    localtitle=publisher+titlekey
+    if key in seen or localtitle in seen:counts['duplicate']+=1;continue
+    seen.update([key,localtitle]); category='fresh' if age<=60 else 'delayed' if age<=1440 else 'background';counts[category]+=1
     new=category=='fresh' and key not in history and titlekey not in history
     if category=='fresh':history[key]=history[titlekey]=current.isoformat()
-    result['items'].append({'title':title,'url':x['url'],'source':host,'publishedAt':published.isoformat(),'category':category,'new_candidate':new,'status':'待独立核实',**interpret(title)})
+    result['items'].append({'title':title,'url':x['url'],'source':host,'publisher':publisher,'publishedAt':published.isoformat(),'category':category,'new_candidate':new,'status':'待独立核实',**analysis})
    except (ValueError,TypeError,KeyError,AttributeError):counts['invalid']+=1
-  result['items'].sort(key=lambda x:x['publishedAt'],reverse=True); result.update(status='部分检索成功，非独立验证' if errors and rows else 'API异常' if errors else '已检索，非独立验证',diagnostics=counts)
+  corroborate(result['items']); result['items'].sort(key=lambda x:(x['relevance'],x['publishedAt']),reverse=True); result.update(status='部分检索成功，非独立验证' if errors and rows else 'API异常' if errors else '已检索，非独立验证',diagnostics=counts)
  except urllib.error.HTTPError as e:
   code='unknown'
   try:code=json.loads(e.read()).get('code','unknown')
@@ -144,7 +163,7 @@ def main():
  # Never reuse a pre-upgrade weekend quote as a valid cache.
  cached=old.get('gold',{})
  try:
-  valid_cache=old.get('version') in ('2.2','2.3') and math.isfinite(float(cached['price'])) and float(cached['price'])>0 and market_open(dt(cached['datetime'])) and market_open(dt(cached['close_time'])-timedelta(seconds=1)) and dt(cached['close_time'])<=now() and (dt(cached['close_time'])-dt(cached['datetime'])).total_seconds()==900
+  valid_cache=old.get('version') in ('2.2','2.3','2.4') and math.isfinite(float(cached['price'])) and float(cached['price'])>0 and market_open(dt(cached['datetime'])) and market_open(dt(cached['close_time'])-timedelta(seconds=1)) and dt(cached['close_time'])<=now() and (dt(cached['close_time'])-dt(cached['datetime'])).total_seconds()==900
   if valid_cache and (not g or dt(cached['close_time'])>dt(g['close_time'])):g=dict(cached,fresh=False,price_type='Cached historical M15 close')
  except (KeyError,ValueError,TypeError):pass
  if g and not g.get('fresh'):g['price_type']='Historical M15 close'
@@ -158,5 +177,5 @@ def main():
     if direction and t.isoformat()>history.get(key,{}).get('time',''):
      prior=history.get(key,{}).get('direction');history[key]={'time':t.isoformat(),'direction':direction}
      if prior!=direction:events.append({'level':l,'direction':direction,'time':t.isoformat()})
- state={'version':'2.3','updated_myt':now().astimezone(MYT).isoformat(),'gold':g,'macro':macro,'macro_analysis':m,'technical':technical(a,b,m),'candles':{'M15':a,'M5':b},'news':news(old.get('news',{}).get('history',{})),'level_history':history,'level_events':events,'previous_update':old.get('updated_myt')};path.parent.mkdir(exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2));print('GOLD AI PRO V2.3',state['technical']['signal'])
+ state={'version':'2.4','updated_myt':now().astimezone(MYT).isoformat(),'gold':g,'macro':macro,'macro_analysis':m,'technical':technical(a,b,m),'candles':{'M15':a,'M5':b},'news':news(old.get('news',{}).get('history',{})),'level_history':history,'level_events':events,'previous_update':old.get('updated_myt')};path.parent.mkdir(exist_ok=True);path.write_text(json.dumps(state,ensure_ascii=False,indent=2));print('GOLD AI PRO V2.4',state['technical']['signal'])
 if __name__=='__main__':main()
