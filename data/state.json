@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-19T05:00:14.446461+00:00",
+    "checked_at": "2026-12-19T10:42:29.677344+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-19T13:00:14.446475+08:00",
+  "updated_myt": "2026-12-19T18:42:29.677355+08:00",
   "gold": {
     "price": 3655.56409,
     "datetime": "2026-12-18T21:45:00+00:00",
@@ -1023,7 +1023,133 @@
       "status": "HTTPError"
     },
     "NFP": {
-      "status": "HTTPError"
+      "value": 159209.0,
+      "date": "2026-11-01",
+      "history": [
+        {
+          "value": 159209.0,
+          "date": "2026-11-01"
+        },
+        {
+          "value": 159215.0,
+          "date": "2026-10-01"
+        },
+        {
+          "value": 159071.0,
+          "date": "2026-09-01"
+        },
+        {
+          "value": 159068.0,
+          "date": "2026-08-01"
+        },
+        {
+          "value": 158882.0,
+          "date": "2026-07-01"
+        },
+        {
+          "value": 158892.0,
+          "date": "2026-06-01"
+        },
+        {
+          "value": 158861.0,
+          "date": "2026-05-01"
+        },
+        {
+          "value": 158798.0,
+          "date": "2026-04-01"
+        },
+        {
+          "value": 158650.0,
+          "date": "2026-03-01"
+        },
+        {
+          "value": 158436.0,
+          "date": "2026-02-01"
+        },
+        {
+          "value": 158592.0,
+          "date": "2026-01-01"
+        },
+        {
+          "value": 158432.0,
+          "date": "2025-12-01"
+        },
+        {
+          "value": 158449.0,
+          "date": "2025-11-01"
+        },
+        {
+          "value": 158408.0,
+          "date": "2025-10-01"
+        },
+        {
+          "value": 158548.0,
+          "date": "2025-09-01"
+        },
+        {
+          "value": 158472.0,
+          "date": "2025-08-01"
+        },
+        {
+          "value": 158542.0,
+          "date": "2025-07-01"
+        },
+        {
+          "value": 158478.0,
+          "date": "2025-06-01"
+        },
+        {
+          "value": 158498.0,
+          "date": "2025-05-01"
+        },
+        {
+          "value": 158485.0,
+          "date": "2025-04-01"
+        },
+        {
+          "value": 158377.0,
+          "date": "2025-03-01"
+        },
+        {
+          "value": 158310.0,
+          "date": "2025-02-01"
+        },
+        {
+          "value": 158268.0,
+          "date": "2025-01-01"
+        },
+        {
+          "value": 158316.0,
+          "date": "2024-12-01"
+        },
+        {
+          "value": 158079.0,
+          "date": "2024-11-01"
+        },
+        {
+          "value": 157945.0,
+          "date": "2024-10-01"
+        },
+        {
+          "value": 157912.0,
+          "date": "2024-09-01"
+        },
+        {
+          "value": 157757.0,
+          "date": "2024-08-01"
+        },
+        {
+          "value": 157748.0,
+          "date": "2024-07-01"
+        },
+        {
+          "value": 157695.0,
+          "date": "2024-06-01"
+        }
+      ],
+      "change": -6.0,
+      "previous": "2026-10-01",
+      "previous_value": 159215.0
     },
     "Unemployment": {
       "value": 4.0,
@@ -2486,8 +2612,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 420.24,
-      "rejected_closed_market": 44,
+      "age_minutes": 762.49,
+      "rejected_closed_market": 67,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3396,8 +3522,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 420.24,
-      "rejected_closed_market": 96,
+      "age_minutes": 762.49,
+      "rejected_closed_market": 165,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3406,41 +3532,40 @@
     "status": "已检索，非独立验证",
     "items": [
       {
-        "title": "Treasury yields rise as stocks recover and oil climbs",
-        "url": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-17T09:59:56+00:00",
+        "title": "Japan: BOJ lifts interest rate again, ending the year with most hikes since 1989",
+        "url": "https://www.bbc.com/news/articles/c5y4jj91yrlyo",
+        "source": "www.bbc.com",
+        "publisher": "bbc.com",
+        "publishedAt": "2026-12-18T06:11:17+00:00",
         "category": "background",
         "new_candidate": false,
         "status": "单来源待核实",
         "topics": [
-          "美元与美债",
-          "原油供应"
+          "利率政策",
+          "美国经济数据"
         ],
         "relevance": 80,
         "impact_level": "高",
-        "summary_zh": "报道涉及：美元与美债、原油供应。美元或收益率走强可能压制黄金",
-        "impact": "利空（暂定）",
+        "summary_zh": "报道涉及：利率政策、美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
+        "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
       },
       {
-        "title": "Gold gains as dollar softens; Fed rate concerns linger",
-        "url": "https://www.cnbc.com/2026/12/17/gold-price-today-federal-reserve-metals.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-17T05:21:31+00:00",
+        "title": "Japan hikes interest rates to highest level since 1995",
+        "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995",
+        "source": "www.aljazeera.com",
+        "publisher": "aljazeera.com",
+        "publishedAt": "2026-12-18T08:44:43+00:00",
         "category": "background",
         "new_candidate": false,
         "status": "单来源待核实",
         "topics": [
-          "黄金",
           "利率政策"
         ],
-        "relevance": 80,
-        "impact_level": "高",
-        "summary_zh": "报道涉及：黄金、利率政策。方向尚不明确，需核对实际事件及市场反应。",
+        "relevance": 75,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
@@ -3619,15 +3744,15 @@
       }
     ],
     "diagnostics": {
-      "api_total": 18,
-      "received": 18,
+      "api_total": 19,
+      "received": 19,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 7,
+      "rejected_relevance": 8,
       "fresh": 0,
       "delayed": 0,
       "background": 11
@@ -3636,5 +3761,5 @@
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-19T07:38:32.828759+08:00"
+  "previous_update": "2026-12-19T13:00:14.446475+08:00"
 }
