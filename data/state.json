@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-19T10:42:29.677344+00:00",
+    "checked_at": "2026-12-19T15:52:09.451186+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-19T18:42:29.677355+08:00",
+  "updated_myt": "2026-12-19T23:52:09.451199+08:00",
   "gold": {
     "price": 3655.56409,
     "datetime": "2026-12-18T21:45:00+00:00",
@@ -1407,8 +1407,12 @@
     },
     "FOMC_Target_Upper": {
       "value": 4.25,
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "history": [
+        {
+          "value": 4.25,
+          "date": "2026-12-19"
+        },
         {
           "value": 4.25,
           "date": "2026-12-18"
@@ -1524,20 +1528,20 @@
         {
           "value": 4.0,
           "date": "2026-11-20"
-        },
-        {
-          "value": 4.0,
-          "date": "2026-11-19"
         }
       ],
       "change": 0.0,
-      "previous": "2026-12-17",
+      "previous": "2026-12-18",
       "previous_value": 4.25
     },
     "FOMC_Target_Lower": {
       "value": 4.0,
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "history": [
+        {
+          "value": 4.0,
+          "date": "2026-12-19"
+        },
         {
           "value": 4.0,
           "date": "2026-12-18"
@@ -1653,14 +1657,10 @@
         {
           "value": 3.75,
           "date": "2026-11-20"
-        },
-        {
-          "value": 3.75,
-          "date": "2026-11-19"
         }
       ],
       "change": 0.0,
-      "previous": "2026-12-17",
+      "previous": "2026-12-18",
       "previous_value": 4.0
     }
   },
@@ -2612,8 +2612,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 762.49,
-      "rejected_closed_market": 67,
+      "age_minutes": 1072.16,
+      "rejected_closed_market": 88,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3522,8 +3522,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 762.49,
-      "rejected_closed_market": 165,
+      "age_minutes": 1072.16,
+      "rejected_closed_market": 224,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3531,6 +3531,26 @@
   "news": {
     "status": "已检索，非独立验证",
     "items": [
+      {
+        "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+        "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+        "source": "www.cnbc.com",
+        "publisher": "cnbc.com",
+        "publishedAt": "2026-12-18T14:32:22+00:00",
+        "category": "background",
+        "new_candidate": false,
+        "status": "单来源待核实",
+        "topics": [
+          "利率政策",
+          "美国经济数据"
+        ],
+        "relevance": 80,
+        "impact_level": "高",
+        "summary_zh": "报道涉及：利率政策、美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
+        "impact": "未确认/混合",
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
+      },
       {
         "title": "Japan: BOJ lifts interest rate again, ending the year with most hikes since 1989",
         "url": "https://www.bbc.com/news/articles/c5y4jj91yrlyo",
@@ -3547,6 +3567,25 @@
         "relevance": 80,
         "impact_level": "高",
         "summary_zh": "报道涉及：利率政策、美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
+        "impact": "未确认/混合",
+        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
+        "matching_sources": []
+      },
+      {
+        "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+        "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+        "source": "www.cnbc.com",
+        "publisher": "cnbc.com",
+        "publishedAt": "2026-12-18T15:02:49+00:00",
+        "category": "background",
+        "new_candidate": false,
+        "status": "单来源待核实",
+        "topics": [
+          "利率政策"
+        ],
+        "relevance": 75,
+        "impact_level": "中",
+        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
         "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
@@ -3628,44 +3667,6 @@
         "matching_sources": []
       },
       {
-        "title": "Federal Reserve: Applications Downloaded on Board Mobile Devices Increased Risk to Board Information",
-        "url": "https://oig.federalreserve.gov/reports/board-mobile-application-risk-dec2026.htm",
-        "source": "oig.federalreserve.gov",
-        "publisher": "federalreserve.gov",
-        "publishedAt": "2026-12-17T15:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Bank of England holds interest rates at 4%, against expectations",
-        "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-17T12:03:40+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
         "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
         "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
         "source": "www.cnbc.com",
@@ -3703,63 +3704,25 @@
         "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
-      },
-      {
-        "title": "Chicago Fed's Goolsbee warns AI is posing 'dangerous' inflation threat",
-        "url": "https://www.cnbc.com/2026/12/17/ai-inflation-goolsbee-fed.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-17T14:32:08+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "美国经济数据"
-        ],
-        "relevance": 70,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Peterson: The Fed's $5 trillion-a-day payment system has never been hacked. AI is raising new fears",
-        "url": "https://www.cnbc.com/2026/12/17/fedwire-outage-bank-payments-cyber-risk-ai.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-17T12:00:01+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 60,
-        "impact_level": "低",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
       }
     ],
     "diagnostics": {
-      "api_total": 19,
-      "received": 19,
+      "api_total": 18,
+      "received": 18,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 8,
+      "rejected_relevance": 9,
       "fresh": 0,
       "delayed": 0,
-      "background": 11
+      "background": 9
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-19T13:00:14.446475+08:00"
+  "previous_update": "2026-12-19T18:42:29.677355+08:00"
 }
