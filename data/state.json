@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-19T15:52:09.451186+00:00",
+    "checked_at": "2026-12-19T19:47:36.529075+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-19T23:52:09.451199+08:00",
+  "updated_myt": "2026-12-20T03:47:36.529086+08:00",
   "gold": {
     "price": 3655.56409,
     "datetime": "2026-12-18T21:45:00+00:00",
@@ -2612,8 +2612,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1072.16,
-      "rejected_closed_market": 88,
+      "age_minutes": 1307.61,
+      "rejected_closed_market": 104,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3522,8 +3522,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1072.16,
-      "rejected_closed_market": 224,
+      "age_minutes": 1307.61,
+      "rejected_closed_market": 262,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3629,44 +3629,6 @@
         "matching_sources": []
       },
       {
-        "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-        "source": "www.federalreserve.gov",
-        "publisher": "federalreserve.gov",
-        "publishedAt": "2026-12-17T16:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-        "source": "www.federalreserve.gov",
-        "publisher": "federalreserve.gov",
-        "publishedAt": "2026-12-17T16:00:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
         "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
         "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
         "source": "www.cnbc.com",
@@ -3684,31 +3646,11 @@
         "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
-      },
-      {
-        "title": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
-        "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-17T16:04:38+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "原油供应",
-          "地缘风险"
-        ],
-        "relevance": 70,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：原油供应、地缘风险。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
       }
     ],
     "diagnostics": {
-      "api_total": 18,
-      "received": 18,
+      "api_total": 15,
+      "received": 15,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
@@ -3718,11 +3660,11 @@
       "rejected_relevance": 9,
       "fresh": 0,
       "delayed": 0,
-      "background": 9
+      "background": 6
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-19T18:42:29.677355+08:00"
+  "previous_update": "2026-12-19T23:52:09.451199+08:00"
 }
