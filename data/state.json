@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-19T19:47:36.529075+00:00",
+    "checked_at": "2026-12-19T22:58:49.177154+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-20T03:47:36.529086+08:00",
+  "updated_myt": "2026-12-20T06:58:49.177164+08:00",
   "gold": {
     "price": 3655.56409,
     "datetime": "2026-12-18T21:45:00+00:00",
@@ -2612,8 +2612,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1307.61,
-      "rejected_closed_market": 104,
+      "age_minutes": 1498.82,
+      "rejected_closed_market": 116,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3522,8 +3522,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1307.61,
-      "rejected_closed_market": 262,
+      "age_minutes": 1498.82,
+      "rejected_closed_market": 300,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3610,25 +3610,6 @@
         "matching_sources": []
       },
       {
-        "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-        "source": "www.federalreserve.gov",
-        "publisher": "federalreserve.gov",
-        "publishedAt": "2026-12-17T20:30:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
         "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
         "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
         "source": "www.cnbc.com",
@@ -3649,22 +3630,22 @@
       }
     ],
     "diagnostics": {
-      "api_total": 15,
-      "received": 15,
+      "api_total": 13,
+      "received": 13,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 9,
+      "rejected_relevance": 8,
       "fresh": 0,
       "delayed": 0,
-      "background": 6
+      "background": 5
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-19T23:52:09.451199+08:00"
+  "previous_update": "2026-12-20T03:47:36.529086+08:00"
 }
