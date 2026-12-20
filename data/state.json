@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-20T14:27:36.756846+00:00",
+    "checked_at": "2026-12-20T19:16:25.760042+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-20T22:27:36.756859+08:00",
+  "updated_myt": "2026-12-21T03:16:25.760056+08:00",
   "gold": {
     "price": 3655.56409,
     "datetime": "2026-12-18T21:45:00+00:00",
@@ -2612,208 +2612,39 @@
         }
       ],
       "count": 100,
-      "age_minutes": 2427.61,
-      "rejected_closed_market": 174,
+      "age_minutes": 2716.43,
+      "rejected_closed_market": 194,
       "fresh": false,
       "timezone": "UTC"
     },
     "M5": {
-      "status": "Insufficient candles",
-      "values": [
-        {
-          "datetime": "2026-12-18T20:50:00+00:00",
-          "close_time": "2026-12-18T20:55:00+00:00",
-          "datetime_myt": "2026-12-19T04:50:00+08:00",
-          "open": 3653.11531,
-          "high": 3653.83247,
-          "low": 3650.83422,
-          "close": 3651.38021
-        },
-        {
-          "datetime": "2026-12-18T20:55:00+00:00",
-          "close_time": "2026-12-18T21:00:00+00:00",
-          "datetime_myt": "2026-12-19T04:55:00+08:00",
-          "open": 3651.16158,
-          "high": 3651.63411,
-          "low": 3647.77121,
-          "close": 3647.97249
-        },
-        {
-          "datetime": "2026-12-18T21:00:00+00:00",
-          "close_time": "2026-12-18T21:05:00+00:00",
-          "datetime_myt": "2026-12-19T05:00:00+08:00",
-          "open": 3648.33287,
-          "high": 3653.10148,
-          "low": 3646.15857,
-          "close": 3652.76095
-        },
-        {
-          "datetime": "2026-12-18T21:05:00+00:00",
-          "close_time": "2026-12-18T21:10:00+00:00",
-          "datetime_myt": "2026-12-19T05:05:00+08:00",
-          "open": 3652.60157,
-          "high": 3654.16941,
-          "low": 3652.10278,
-          "close": 3653.53608
-        },
-        {
-          "datetime": "2026-12-18T21:10:00+00:00",
-          "close_time": "2026-12-18T21:15:00+00:00",
-          "datetime_myt": "2026-12-19T05:10:00+08:00",
-          "open": 3653.64544,
-          "high": 3653.68721,
-          "low": 3652.98161,
-          "close": 3653.6228
-        },
-        {
-          "datetime": "2026-12-18T21:15:00+00:00",
-          "close_time": "2026-12-18T21:20:00+00:00",
-          "datetime_myt": "2026-12-19T05:15:00+08:00",
-          "open": 3653.52152,
-          "high": 3654.27202,
-          "low": 3652.0432,
-          "close": 3652.41038
-        },
-        {
-          "datetime": "2026-12-18T21:20:00+00:00",
-          "close_time": "2026-12-18T21:25:00+00:00",
-          "datetime_myt": "2026-12-19T05:20:00+08:00",
-          "open": 3652.32149,
-          "high": 3652.32149,
-          "low": 3650.56766,
-          "close": 3650.73528
-        },
-        {
-          "datetime": "2026-12-18T21:25:00+00:00",
-          "close_time": "2026-12-18T21:30:00+00:00",
-          "datetime_myt": "2026-12-19T05:25:00+08:00",
-          "open": 3650.94318,
-          "high": 3652.43435,
-          "low": 3649.71742,
-          "close": 3652.00783
-        },
-        {
-          "datetime": "2026-12-18T21:30:00+00:00",
-          "close_time": "2026-12-18T21:35:00+00:00",
-          "datetime_myt": "2026-12-19T05:30:00+08:00",
-          "open": 3651.87335,
-          "high": 3654.44269,
-          "low": 3651.73332,
-          "close": 3654.28769
-        },
-        {
-          "datetime": "2026-12-18T21:35:00+00:00",
-          "close_time": "2026-12-18T21:40:00+00:00",
-          "datetime_myt": "2026-12-19T05:35:00+08:00",
-          "open": 3654.08152,
-          "high": 3656.44082,
-          "low": 3654.08152,
-          "close": 3656.2587
-        },
-        {
-          "datetime": "2026-12-18T21:40:00+00:00",
-          "close_time": "2026-12-18T21:45:00+00:00",
-          "datetime_myt": "2026-12-19T05:40:00+08:00",
-          "open": 3655.94414,
-          "high": 3656.70823,
-          "low": 3655.20596,
-          "close": 3656.6024
-        },
-        {
-          "datetime": "2026-12-18T21:45:00+00:00",
-          "close_time": "2026-12-18T21:50:00+00:00",
-          "datetime_myt": "2026-12-19T05:45:00+08:00",
-          "open": 3656.37829,
-          "high": 3657.5694,
-          "low": 3656.09835,
-          "close": 3657.52921
-        },
-        {
-          "datetime": "2026-12-18T21:50:00+00:00",
-          "close_time": "2026-12-18T21:55:00+00:00",
-          "datetime_myt": "2026-12-19T05:50:00+08:00",
-          "open": 3657.43462,
-          "high": 3657.43462,
-          "low": 3655.90612,
-          "close": 3655.94393
-        },
-        {
-          "datetime": "2026-12-18T21:55:00+00:00",
-          "close_time": "2026-12-18T22:00:00+00:00",
-          "datetime_myt": "2026-12-19T05:55:00+08:00",
-          "open": 3655.99947,
-          "high": 3656.39622,
-          "low": 3655.50519,
-          "close": 3655.56409
-        }
-      ],
-      "count": 14,
-      "age_minutes": 2427.61,
-      "rejected_closed_market": 486,
+      "status": "No valid candles",
       "fresh": false,
-      "timezone": "UTC"
+      "values": [],
+      "count": 0,
+      "rejected_closed_market": 500
     }
   },
   "news": {
     "status": "已检索，非独立验证",
-    "items": [
-      {
-        "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-        "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-18T14:32:22+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策",
-          "美国经济数据"
-        ],
-        "relevance": 80,
-        "impact_level": "高",
-        "summary_zh": "报道涉及：利率政策、美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
-        "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-18T15:02:49+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      }
-    ],
+    "items": [],
     "diagnostics": {
-      "api_total": 10,
-      "received": 10,
+      "api_total": 6,
+      "received": 6,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 8,
+      "rejected_relevance": 6,
       "fresh": 0,
       "delayed": 0,
-      "background": 2
+      "background": 0
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-20T15:58:52.344370+08:00"
+  "previous_update": "2026-12-20T22:27:36.756859+08:00"
 }
