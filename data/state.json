@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-20T01:51:54.538430+00:00",
+    "checked_at": "2026-12-20T07:58:52.344357+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-20T09:51:54.538442+08:00",
+  "updated_myt": "2026-12-20T15:58:52.344370+08:00",
   "gold": {
     "price": 3655.56409,
     "datetime": "2026-12-18T21:45:00+00:00",
@@ -1673,21 +1673,21 @@
       {
         "indicator": "USD_Index",
         "score": 0,
-        "age_days": 8,
+        "age_days": 9,
         "business_age": 5,
         "change": -0.043
       },
       {
         "indicator": "Real_Yield_10Y",
         "score": -1,
-        "age_days": 2,
+        "age_days": 3,
         "business_age": 1,
         "change": 0.05
       },
       {
         "indicator": "Fed_Rate",
         "score": 0,
-        "age_days": 2,
+        "age_days": 3,
         "business_age": 1,
         "change": 0.0
       }
@@ -2612,86 +2612,14 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1671.91,
-      "rejected_closed_market": 128,
+      "age_minutes": 2038.87,
+      "rejected_closed_market": 148,
       "fresh": false,
       "timezone": "UTC"
     },
     "M5": {
       "status": "OK",
       "values": [
-        {
-          "datetime": "2026-12-18T13:40:00+00:00",
-          "close_time": "2026-12-18T13:45:00+00:00",
-          "datetime_myt": "2026-12-18T21:40:00+08:00",
-          "open": 3639.60637,
-          "high": 3644.71334,
-          "low": 3639.60637,
-          "close": 3643.86514
-        },
-        {
-          "datetime": "2026-12-18T13:45:00+00:00",
-          "close_time": "2026-12-18T13:50:00+00:00",
-          "datetime_myt": "2026-12-18T21:45:00+08:00",
-          "open": 3642.50114,
-          "high": 3649.23549,
-          "low": 3642.30636,
-          "close": 3643.15268
-        },
-        {
-          "datetime": "2026-12-18T13:50:00+00:00",
-          "close_time": "2026-12-18T13:55:00+00:00",
-          "datetime_myt": "2026-12-18T21:50:00+08:00",
-          "open": 3645.06305,
-          "high": 3645.06305,
-          "low": 3638.61296,
-          "close": 3641.5795
-        },
-        {
-          "datetime": "2026-12-18T13:55:00+00:00",
-          "close_time": "2026-12-18T14:00:00+00:00",
-          "datetime_myt": "2026-12-18T21:55:00+08:00",
-          "open": 3640.96198,
-          "high": 3642.28554,
-          "low": 3638.21582,
-          "close": 3638.53459
-        },
-        {
-          "datetime": "2026-12-18T14:00:00+00:00",
-          "close_time": "2026-12-18T14:05:00+00:00",
-          "datetime_myt": "2026-12-18T22:00:00+08:00",
-          "open": 3639.02952,
-          "high": 3639.67243,
-          "low": 3634.51334,
-          "close": 3637.34567
-        },
-        {
-          "datetime": "2026-12-18T14:05:00+00:00",
-          "close_time": "2026-12-18T14:10:00+00:00",
-          "datetime_myt": "2026-12-18T22:05:00+08:00",
-          "open": 3636.88116,
-          "high": 3640.81694,
-          "low": 3636.339,
-          "close": 3636.67074
-        },
-        {
-          "datetime": "2026-12-18T14:10:00+00:00",
-          "close_time": "2026-12-18T14:15:00+00:00",
-          "datetime_myt": "2026-12-18T22:10:00+08:00",
-          "open": 3637.33871,
-          "high": 3638.87777,
-          "low": 3634.67529,
-          "close": 3638.63175
-        },
-        {
-          "datetime": "2026-12-18T14:15:00+00:00",
-          "close_time": "2026-12-18T14:20:00+00:00",
-          "datetime_myt": "2026-12-18T22:15:00+08:00",
-          "open": 3638.44678,
-          "high": 3642.19114,
-          "low": 3636.53249,
-          "close": 3641.06244
-        },
         {
           "datetime": "2026-12-18T14:20:00+00:00",
           "close_time": "2026-12-18T14:25:00+00:00",
@@ -3521,9 +3449,9 @@
           "close": 3655.56409
         }
       ],
-      "count": 100,
-      "age_minutes": 1671.91,
-      "rejected_closed_market": 335,
+      "count": 92,
+      "age_minutes": 2038.87,
+      "rejected_closed_market": 408,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3537,26 +3465,6 @@
         "source": "www.cnbc.com",
         "publisher": "cnbc.com",
         "publishedAt": "2026-12-18T14:32:22+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策",
-          "美国经济数据"
-        ],
-        "relevance": 80,
-        "impact_level": "高",
-        "summary_zh": "报道涉及：利率政策、美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Japan: BOJ lifts interest rate again, ending the year with most hikes since 1989",
-        "url": "https://www.bbc.com/news/articles/c5y4jj91yrlyo",
-        "source": "www.bbc.com",
-        "publisher": "bbc.com",
-        "publishedAt": "2026-12-18T06:11:17+00:00",
         "category": "background",
         "new_candidate": false,
         "status": "单来源待核实",
@@ -3611,8 +3519,8 @@
       }
     ],
     "diagnostics": {
-      "api_total": 12,
-      "received": 12,
+      "api_total": 11,
+      "received": 11,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
@@ -3622,11 +3530,11 @@
       "rejected_relevance": 8,
       "fresh": 0,
       "delayed": 0,
-      "background": 4
+      "background": 3
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-20T06:58:49.177164+08:00"
+  "previous_update": "2026-12-20T09:51:54.538442+08:00"
 }
