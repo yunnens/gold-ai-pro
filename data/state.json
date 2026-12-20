@@ -2,18 +2,18 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-20T19:16:25.760042+00:00",
+    "checked_at": "2026-12-20T23:28:08.149154+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-21T03:16:25.760056+08:00",
+  "updated_myt": "2026-12-21T07:28:08.149162+08:00",
   "gold": {
-    "price": 3655.56409,
-    "datetime": "2026-12-18T21:45:00+00:00",
-    "close_time": "2026-12-18T22:00:00+00:00",
+    "price": 3669.40675,
+    "datetime": "2026-12-20T23:00:00+00:00",
+    "close_time": "2026-12-20T23:15:00+00:00",
     "source": "Twelve Data",
-    "fresh": false,
-    "price_type": "Historical M15 close"
+    "fresh": true,
+    "price_type": "Closed M15 candle"
   },
   "macro": {
     "Brent": {
@@ -1711,15 +1711,6 @@
       "status": "OK",
       "values": [
         {
-          "datetime": "2026-12-17T20:00:00+00:00",
-          "close_time": "2026-12-17T20:15:00+00:00",
-          "datetime_myt": "2026-12-18T04:00:00+08:00",
-          "open": 3712.89591,
-          "high": 3716.47928,
-          "low": 3707.54809,
-          "close": 3709.81635
-        },
-        {
           "datetime": "2026-12-17T20:15:00+00:00",
           "close_time": "2026-12-17T20:30:00+00:00",
           "datetime_myt": "2026-12-18T04:15:00+08:00",
@@ -2609,35 +2600,92 @@
           "high": 3657.5694,
           "low": 3655.50519,
           "close": 3655.56409
+        },
+        {
+          "datetime": "2026-12-20T23:00:00+00:00",
+          "close_time": "2026-12-20T23:15:00+00:00",
+          "datetime_myt": "2026-12-21T07:00:00+08:00",
+          "open": 3657.48394,
+          "high": 3669.72477,
+          "low": 3657.45965,
+          "close": 3669.40675
         }
       ],
       "count": 100,
-      "age_minutes": 2716.43,
-      "rejected_closed_market": 194,
-      "fresh": false,
+      "age_minutes": 13.14,
+      "rejected_closed_market": 208,
+      "fresh": true,
       "timezone": "UTC"
     },
     "M5": {
-      "status": "No valid candles",
+      "status": "Insufficient candles",
+      "values": [
+        {
+          "datetime": "2026-12-20T23:00:00+00:00",
+          "close_time": "2026-12-20T23:05:00+00:00",
+          "datetime_myt": "2026-12-21T07:00:00+08:00",
+          "open": 3657.48394,
+          "high": 3662.68886,
+          "low": 3657.45965,
+          "close": 3662.23453
+        },
+        {
+          "datetime": "2026-12-20T23:05:00+00:00",
+          "close_time": "2026-12-20T23:10:00+00:00",
+          "datetime_myt": "2026-12-21T07:05:00+08:00",
+          "open": 3661.27482,
+          "high": 3664.60786,
+          "low": 3661.08012,
+          "close": 3664.16841
+        },
+        {
+          "datetime": "2026-12-20T23:10:00+00:00",
+          "close_time": "2026-12-20T23:15:00+00:00",
+          "datetime_myt": "2026-12-21T07:10:00+08:00",
+          "open": 3663.34574,
+          "high": 3669.72477,
+          "low": 3663.34574,
+          "close": 3669.40675
+        },
+        {
+          "datetime": "2026-12-20T23:15:00+00:00",
+          "close_time": "2026-12-20T23:20:00+00:00",
+          "datetime_myt": "2026-12-21T07:15:00+08:00",
+          "open": 3668.8089,
+          "high": 3669.45545,
+          "low": 3665.55478,
+          "close": 3665.75317
+        },
+        {
+          "datetime": "2026-12-20T23:20:00+00:00",
+          "close_time": "2026-12-20T23:25:00+00:00",
+          "datetime_myt": "2026-12-21T07:20:00+08:00",
+          "open": 3665.92383,
+          "high": 3667.62761,
+          "low": 3665.15473,
+          "close": 3667.08822
+        }
+      ],
+      "count": 5,
+      "age_minutes": 3.14,
+      "rejected_closed_market": 494,
       "fresh": false,
-      "values": [],
-      "count": 0,
-      "rejected_closed_market": 500
+      "timezone": "UTC"
     }
   },
   "news": {
     "status": "已检索，非独立验证",
     "items": [],
     "diagnostics": {
-      "api_total": 6,
-      "received": 6,
+      "api_total": 7,
+      "received": 7,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 6,
+      "rejected_relevance": 7,
       "fresh": 0,
       "delayed": 0,
       "background": 0
@@ -2646,5 +2694,5 @@
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-20T22:27:36.756859+08:00"
+  "previous_update": "2026-12-21T03:16:25.760056+08:00"
 }
