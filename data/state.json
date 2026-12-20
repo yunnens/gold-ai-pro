@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-19T22:58:49.177154+00:00",
+    "checked_at": "2026-12-20T01:51:54.538430+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-20T06:58:49.177164+08:00",
+  "updated_myt": "2026-12-20T09:51:54.538442+08:00",
   "gold": {
     "price": 3655.56409,
     "datetime": "2026-12-18T21:45:00+00:00",
@@ -2612,8 +2612,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1498.82,
-      "rejected_closed_market": 116,
+      "age_minutes": 1671.91,
+      "rejected_closed_market": 128,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3522,8 +3522,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 1498.82,
-      "rejected_closed_market": 300,
+      "age_minutes": 1671.91,
+      "rejected_closed_market": 335,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3608,30 +3608,11 @@
         "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
-      },
-      {
-        "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
-        "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-17T23:38:20+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "美国经济数据"
-        ],
-        "relevance": 70,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
       }
     ],
     "diagnostics": {
-      "api_total": 13,
-      "received": 13,
+      "api_total": 12,
+      "received": 12,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
@@ -3641,11 +3622,11 @@
       "rejected_relevance": 8,
       "fresh": 0,
       "delayed": 0,
-      "background": 5
+      "background": 4
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-20T03:47:36.529086+08:00"
+  "previous_update": "2026-12-20T06:58:49.177164+08:00"
 }
