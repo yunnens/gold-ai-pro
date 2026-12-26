@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-26T02:56:25.650294+00:00",
+    "checked_at": "2026-12-26T09:48:32.216286+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-26T10:56:25.650306+08:00",
+  "updated_myt": "2026-12-26T17:48:32.216297+08:00",
   "gold": {
     "price": 3639.78352,
     "datetime": "2026-12-25T21:45:00+00:00",
@@ -1677,21 +1677,21 @@
       {
         "indicator": "USD_Index",
         "score": -1,
-        "age_days": 7,
+        "age_days": 8,
         "business_age": 5,
         "change": 0.0975
       },
       {
         "indicator": "Real_Yield_10Y",
         "score": 0,
-        "age_days": 3,
+        "age_days": 4,
         "business_age": 3,
         "change": -0.01
       },
       {
         "indicator": "Fed_Rate",
         "score": 0,
-        "age_days": 3,
+        "age_days": 4,
         "business_age": 3,
         "change": 0.0
       }
@@ -2616,8 +2616,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 296.43,
-      "rejected_closed_market": 40,
+      "age_minutes": 708.54,
+      "rejected_closed_market": 64,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3526,8 +3526,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 296.43,
-      "rejected_closed_market": 72,
+      "age_minutes": 708.54,
+      "rejected_closed_market": 154,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3576,15 +3576,15 @@
       }
     ],
     "diagnostics": {
-      "api_total": 3,
-      "received": 3,
+      "api_total": 5,
+      "received": 5,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 1,
+      "rejected_relevance": 3,
       "fresh": 0,
       "delayed": 0,
       "background": 2
@@ -3593,5 +3593,5 @@
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-26T06:47:31.276941+08:00"
+  "previous_update": "2026-12-26T10:56:25.650306+08:00"
 }
