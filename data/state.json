@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-26T09:48:32.216286+00:00",
+    "checked_at": "2026-12-26T16:18:07.786379+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-26T17:48:32.216297+08:00",
+  "updated_myt": "2026-12-27T00:18:07.786392+08:00",
   "gold": {
     "price": 3639.78352,
     "datetime": "2026-12-25T21:45:00+00:00",
@@ -1411,8 +1411,12 @@
     },
     "FOMC_Target_Upper": {
       "value": 4.25,
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "history": [
+        {
+          "value": 4.25,
+          "date": "2026-12-26"
+        },
         {
           "value": 4.25,
           "date": "2026-12-25"
@@ -1528,20 +1532,20 @@
         {
           "value": 4.0,
           "date": "2026-11-27"
-        },
-        {
-          "value": 4.0,
-          "date": "2026-11-26"
         }
       ],
       "change": 0.0,
-      "previous": "2026-12-24",
+      "previous": "2026-12-25",
       "previous_value": 4.25
     },
     "FOMC_Target_Lower": {
       "value": 4.0,
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "history": [
+        {
+          "value": 4.0,
+          "date": "2026-12-26"
+        },
         {
           "value": 4.0,
           "date": "2026-12-25"
@@ -1657,14 +1661,10 @@
         {
           "value": 3.75,
           "date": "2026-11-27"
-        },
-        {
-          "value": 3.75,
-          "date": "2026-11-26"
         }
       ],
       "change": 0.0,
-      "previous": "2026-12-24",
+      "previous": "2026-12-25",
       "previous_value": 4.0
     }
   },
@@ -2616,8 +2616,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 708.54,
-      "rejected_closed_market": 64,
+      "age_minutes": 1098.13,
+      "rejected_closed_market": 90,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3526,8 +3526,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 708.54,
-      "rejected_closed_market": 154,
+      "age_minutes": 1098.13,
+      "rejected_closed_market": 224,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3593,5 +3593,5 @@
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-26T10:56:25.650306+08:00"
+  "previous_update": "2026-12-26T17:48:32.216297+08:00"
 }
