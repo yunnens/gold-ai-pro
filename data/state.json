@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2026-12-25T22:47:31.276927+00:00",
+    "checked_at": "2026-12-26T02:56:25.650294+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2026-12-26T06:47:31.276941+08:00",
+  "updated_myt": "2026-12-26T10:56:25.650306+08:00",
   "gold": {
     "price": 3639.78352,
     "datetime": "2026-12-25T21:45:00+00:00",
@@ -2616,7 +2616,7 @@
         }
       ],
       "count": 100,
-      "age_minutes": 47.52,
+      "age_minutes": 296.43,
       "rejected_closed_market": 40,
       "fresh": false,
       "timezone": "UTC"
@@ -3526,8 +3526,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 47.52,
-      "rejected_closed_market": 22,
+      "age_minutes": 296.43,
+      "rejected_closed_market": 72,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3593,5 +3593,5 @@
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2026-12-26T01:41:37.296539+08:00"
+  "previous_update": "2026-12-26T06:47:31.276941+08:00"
 }
