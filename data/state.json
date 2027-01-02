@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2027-01-01T22:41:45.234986+00:00",
+    "checked_at": "2027-01-02T03:24:39.784476+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2027-01-02T06:41:45.234998+08:00",
+  "updated_myt": "2027-01-02T11:24:39.784487+08:00",
   "gold": {
     "price": 3575.86724,
     "datetime": "2027-01-01T21:45:00+00:00",
@@ -2601,7 +2601,7 @@
         }
       ],
       "count": 100,
-      "age_minutes": 41.75,
+      "age_minutes": 324.66,
       "rejected_closed_market": 40,
       "fresh": false,
       "timezone": "UTC"
@@ -3511,8 +3511,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 41.75,
-      "rejected_closed_market": 21,
+      "age_minutes": 324.66,
+      "rejected_closed_market": 77,
       "fresh": false,
       "timezone": "UTC"
     }
@@ -3538,45 +3538,6 @@
         "impact_level": "高",
         "summary_zh": "报道涉及：利率政策、美国经济数据、美元与美债。美元或收益率走强可能压制黄金",
         "impact": "利空（暂定）",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "India’s inflation rises to 6.17% in November, stays above RBI’s comfort zone",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-inflation-quickens-to-6-17-after-jumbo-rbi-hike",
-        "source": "www.bloomberg.com",
-        "publisher": "bloomberg.com",
-        "publishedAt": "2026-12-31T03:15:30+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策",
-          "美国经济数据"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策、美国经济数据。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Gold set for worst year since 2013 as war and rate hikes bite",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-31/gold-set-for-worst-year-since-2013-as-war-and-rate-hikes-bite",
-        "source": "www.bloomberg.com",
-        "publisher": "bloomberg.com",
-        "publishedAt": "2026-12-31T02:16:28+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 75,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
         "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
         "matching_sources": []
       },
@@ -3620,22 +3581,22 @@
       }
     ],
     "diagnostics": {
-      "api_total": 11,
-      "received": 11,
+      "api_total": 8,
+      "received": 8,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 6,
+      "rejected_relevance": 5,
       "fresh": 0,
       "delayed": 0,
-      "background": 5
+      "background": 3
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2027-01-02T00:43:03.936695+08:00"
+  "previous_update": "2027-01-02T06:41:45.234998+08:00"
 }
