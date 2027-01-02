@@ -2,11 +2,11 @@
   "economic_calendar": {
     "status": "未配置经济日历 API",
     "events": [],
-    "checked_at": "2027-01-02T03:24:39.784476+00:00",
+    "checked_at": "2027-01-02T11:23:12.343559+00:00",
     "blocked": true
   },
   "version": "2.5",
-  "updated_myt": "2027-01-02T11:24:39.784487+08:00",
+  "updated_myt": "2027-01-02T19:23:12.343573+08:00",
   "gold": {
     "price": 3575.86724,
     "datetime": "2027-01-01T21:45:00+00:00",
@@ -1669,14 +1669,14 @@
       {
         "indicator": "Real_Yield_10Y",
         "score": 0,
-        "age_days": 2,
+        "age_days": 3,
         "business_age": 2,
         "change": 0.01
       },
       {
         "indicator": "Fed_Rate",
         "score": 0,
-        "age_days": 2,
+        "age_days": 3,
         "business_age": 2,
         "change": 0.0
       }
@@ -2601,8 +2601,8 @@
         }
       ],
       "count": 100,
-      "age_minutes": 324.66,
-      "rejected_closed_market": 40,
+      "age_minutes": 803.2,
+      "rejected_closed_market": 70,
       "fresh": false,
       "timezone": "UTC"
     },
@@ -3511,92 +3511,32 @@
         }
       ],
       "count": 100,
-      "age_minutes": 324.66,
-      "rejected_closed_market": 77,
+      "age_minutes": 803.21,
+      "rejected_closed_market": 173,
       "fresh": false,
       "timezone": "UTC"
     }
   },
   "news": {
     "status": "已检索，非独立验证",
-    "items": [
-      {
-        "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
-        "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-31T08:59:05+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策",
-          "美国经济数据",
-          "美元与美债"
-        ],
-        "relevance": 85,
-        "impact_level": "高",
-        "summary_zh": "报道涉及：利率政策、美国经济数据、美元与美债。美元或收益率走强可能压制黄金",
-        "impact": "利空（暂定）",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Oil prices jump on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
-        "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-31T08:40:01+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "原油供应"
-        ],
-        "relevance": 65,
-        "impact_level": "中",
-        "summary_zh": "报道涉及：原油供应。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      },
-      {
-        "title": "Wall Street's last test of 2026",
-        "url": "https://www.cnbc.com/2026/12/31/fed-reserve-minutes-jobless-claims-copper-tariff.html",
-        "source": "www.cnbc.com",
-        "publisher": "cnbc.com",
-        "publishedAt": "2026-12-31T11:22:00+00:00",
-        "category": "background",
-        "new_candidate": false,
-        "status": "单来源待核实",
-        "topics": [
-          "利率政策"
-        ],
-        "relevance": 60,
-        "impact_level": "低",
-        "summary_zh": "报道涉及：利率政策。方向尚不明确，需核对实际事件及市场反应。",
-        "impact": "未确认/混合",
-        "interpretation_type": "标题及可用简介的规则摘要；非全文翻译，影响级别为规则估计",
-        "matching_sources": []
-      }
-    ],
+    "items": [],
     "diagnostics": {
-      "api_total": 8,
-      "received": 8,
+      "api_total": 7,
+      "received": 7,
       "requests": 2,
       "errors": "",
       "rejected_source": 0,
       "rejected_time": 0,
       "invalid": 0,
       "duplicate": 0,
-      "rejected_relevance": 5,
+      "rejected_relevance": 7,
       "fresh": 0,
       "delayed": 0,
-      "background": 3
+      "background": 0
     },
     "history": {}
   },
   "level_history": {},
   "level_events": [],
-  "previous_update": "2027-01-02T06:41:45.234998+08:00"
+  "previous_update": "2027-01-02T11:24:39.784487+08:00"
 }
